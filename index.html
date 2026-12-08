@@ -115,12 +115,41 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .go.dng{background:transparent;color:var(--now);border:1px solid color-mix(in srgb,var(--now) 50%,transparent)}
 .menu .mt{font-family:"Instrument Serif",Georgia,serif;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
 .menu .ms{color:var(--muted);font-size:13px;margin:2px 0 12px}
+.menu .mn{color:var(--muted);font-size:13.5px;margin:-6px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:12px 8px 14px 16px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:30;display:flex;gap:12px;align-items:center;white-space:nowrap;overflow:hidden}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{background:none;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 10px}
 .tb{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform-origin:left}
 .toast.run .tb{animation:tb 5s linear forwards}
 @keyframes tb{to{transform:scaleX(0)}}
+.nowl .nowbtn{position:absolute;left:61px;top:0;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:transparent;border:0;cursor:pointer;pointer-events:auto;z-index:4;-webkit-tap-highlight-color:transparent}
+.nowl .nowbtn::before,.nowl .nowbtn::after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid var(--now);opacity:0;animation:rip 2.4s ease-out infinite}
+.nowl .nowbtn::after{animation-delay:1.2s}
+@keyframes rip{0%{transform:scale(.3);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.tsheet{position:fixed;inset:0;z-index:40;background:rgba(4,6,16,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center}
+.tsheet.open{display:flex}
+.tcard{width:100%;max-width:480px;background:var(--surface);border:1px solid var(--gb);border-bottom:0;border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.tcard .tt{font-family:var(--serif,Georgia,serif);font-size:26px;margin-bottom:4px}
+.tcard .tsub{color:var(--muted);font-size:13.5px;margin-bottom:12px;min-height:18px}
+.tcard label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+.tcard input{width:100%;background:var(--surface2);border:1px solid var(--gb);border-radius:12px;color:var(--text);font:inherit;padding:12px}
+.tcard .row{display:flex;gap:10px;margin-top:18px}
+.tcard .btn{flex:1;border:0;border-radius:999px;font:inherit;font-weight:700;padding:14px;cursor:pointer;background:var(--grad);color:var(--accent-ink)}
+.tcard .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--gb)}
+.fscreen{position:fixed;inset:0;z-index:50;display:none;background:#07080f}
+.fscreen.open{display:block}
+.fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,12,.5),rgba(5,6,12,.22) 42%,rgba(5,6,12,.6))}
+.fx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,12,22,.35);color:#fff;font-size:17px;cursor:pointer;z-index:3;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fmid{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px}
+.ftitle{font-family:var(--serif,Georgia,serif);font-size:26px;color:#fff;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.6);max-width:90%}
+.fring{position:relative;width:min(260px,72vw);aspect-ratio:1}
+.fring svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 14px rgba(242,178,107,.45))}
+.ftime{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif,Georgia,serif);font-size:58px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.65);font-variant-numeric:tabular-nums}
+.fctrl{display:flex;gap:12px}
+.fbtn{border:1px solid rgba(255,255,255,.4);background:rgba(10,12,22,.35);color:#fff;font:inherit;font-weight:700;padding:13px 28px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fbtn.solid{background:#f2b26b;border-color:#f2b26b;color:#241300}
+.ffull{background:none;border:0;color:rgba(255,255,255,.85);font:inherit;font-size:14px;cursor:pointer;padding:10px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -150,6 +179,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="mt" id="mt"></div>
   <div class="ms" id="ms"></div>
+  <div class="mn" id="mn"></div>
   <button class="go sec" id="mdone">Mark done</button>
   <button class="go sec" id="medit">Edit</button>
   <button class="go dng" id="mdel">Delete</button>
@@ -162,8 +192,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div class="chips" id="cats"></div>
   <label for="ti">What will you do?</label>
   <input id="ti" maxlength="60" placeholder="Physics study" autocomplete="off">
+  <label for="nt">Note (optional)</label>
+  <input id="nt" maxlength="120" placeholder="e.g. Rotational mechanics, PYQ 12-20" autocomplete="off">
   <label for="dt">Date</label>
   <input id="dt" type="date">
+  <div class="lb">Repeat</div>
+  <div class="chips" id="reps"></div>
   <div class="two">
     <div><label for="st">Starts at</label><input id="st" type="time"></div>
     <div><label for="du">Minutes</label><input id="du" type="number" min="5" max="720" step="5" inputmode="numeric"></div>
@@ -174,11 +208,43 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <button class="go alt" id="cancel">Cancel</button>
 </div>
 <div class="toast" id="toast"><span id="tmsg"></span><button id="undo">Undo</button><i class="tb"></i></div>
+<div class="tsheet" id="tsheet" role="dialog" aria-modal="true" aria-label="Focus timer">
+ <div class="tcard">
+  <div class="tt">⏱ Focus timer</div>
+  <div class="tsub" id="ttask"></div>
+  <div class="chips" id="tchips"></div>
+  <label for="tmin">Or your own minutes</label>
+  <input id="tmin" type="number" min="1" max="480" step="1" inputmode="numeric" placeholder="e.g. 40">
+  <div class="err" id="terr"></div>
+  <div class="row">
+   <button class="btn ghost" id="tcancel" type="button">Cancel</button>
+   <button class="btn" id="tstart" type="button">Start focus</button>
+  </div>
+ </div>
+</div>
+<div class="fscreen" id="fscreen" role="dialog" aria-modal="true" aria-label="Focus session">
+ <img class="fbg" src="focus-bg.jpg" alt="" onerror="this.style.display='none'">
+ <div class="fshade"></div>
+ <button class="fx" id="fx" type="button" aria-label="Close timer">✕</button>
+ <div class="fmid">
+  <div class="ftitle" id="ftitle">Focus</div>
+  <div class="fring">
+   <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle id="fprog" cx="60" cy="60" r="52" fill="none" stroke="#f2b26b" stroke-width="5" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg>
+   <div class="ftime" id="ftime">25:00</div>
+  </div>
+  <div class="fctrl">
+   <button class="fbtn" id="fpause" type="button">Pause</button>
+   <button class="fbtn solid" id="fdone" type="button">Done</button>
+  </div>
+  <button class="ffull" id="ffull" type="button">⛶ Full screen</button>
+ </div>
+</div>
 
 <script>
 (function(){
-var KEY="timeline.tasks.v4",PPM=2,tasks=[],lastDel=null,editId=null,menuId=null,cat="study",first=true,lp=null,pressing=false,$=function(i){return document.getElementById(i)};
+var KEY="timeline.tasks.v4",PPM=2,tasks=[],lastDel=null,editId=null,menuId=null,cat="study",rep="once",first=true,lp=null,pressing=false,$=function(i){return document.getElementById(i)};
 var CATS={study:["📚","Study"],work:["💼","Work"],fit:["🏃","Fitness"],break:["☕","Break"],me:["✨","Personal"]};
+var REPS={once:"Once",daily:"Daily",weekdays:"Weekdays",weekly:"Weekly"};
 function p2(n){return String(n).padStart(2,"0")}
 function ymd(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
 function pd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
@@ -190,16 +256,17 @@ function f12(m){m=((Math.round(m)%1440)+1440)%1440;var h=Math.floor(m/60),n=m%60
 function dur(n){var h=Math.floor(n/60),m=n%60;return h?(m?h+" h "+m+" min":h+" h"):m+" min"}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function nowMin(){var d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60}
+function occursOn(t,k){if(!t.recur)return t.date===k;if(k<t.date)return false;if(t.recur==="daily")return true;var dw=pd(k).getDay();if(t.recur==="weekdays")return dw>=1&&dw<=5;if(t.recur==="weekly")return dw===pd(t.date).getDay();return t.date===k}
+function occDone(t,k){return t.recur?!!(t.doneMap&&t.doneMap[k]):!!t.done}
 var today=ymd(new Date()),sel=today;$("dt").min=today;$("pick").min=today;
 
 tasks=rd(KEY)||[];
 
 function renderStrip(smooth){
- var a=pd(today),hi=pd(sel),has={},h="";
+ var a=pd(today),hi=pd(sel),h="";
  if(hi<a)hi=new Date(a);hi.setDate(hi.getDate()+30);
- tasks.forEach(function(t){has[t.date]=1});
  for(var d=new Date(a);d<=hi;d.setDate(d.getDate()+1)){var k=ymd(d);
-  h+='<button class="dy'+(k===sel?" sel":"")+(k===today?" tdy":"")+(has[k]?" has":"")+'" data-d="'+k+'" aria-label="'+d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})+'"><small>'+d.toLocaleDateString("en-IN",{weekday:"short"})+'</small><b>'+d.getDate()+'</b><i></i></button>'}
+  h+='<button class="dy'+(k===sel?" sel":"")+(k===today?" tdy":"")+(tasks.some(function(t){return occursOn(t,k)})?" has":"")+'" data-d="'+k+'" aria-label="'+d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})+'"><small>'+d.toLocaleDateString("en-IN",{weekday:"short"})+'</small><b>'+d.getDate()+'</b><i></i></button>'}
  var s=$("days");s.innerHTML=h;var el=s.querySelector(".sel");
  if(el)s.scrollTo({left:el.offsetLeft-(s.clientWidth-el.offsetWidth)/2,behavior:smooth?"smooth":"auto"})}
 
@@ -208,7 +275,7 @@ function render(){
  $("date").textContent=pd(sel).toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
  $("clock").innerHTML=(hh%12||12)+":"+p2(mm)+"<small>"+(hh>=12?"pm":"am")+"</small>";
  $("jump").textContent=isT?"Jump to now":"Back to today";
- var list=tasks.filter(function(t){return t.date===sel}).sort(function(a,b){return tm(a.start)-tm(b.start)}),
+ var list=tasks.filter(function(t){return occursOn(t,sel)}).map(function(t){return{id:t.id,title:t.title,cat:t.cat,date:sel,start:t.start,dur:t.dur,done:occDone(t,sel),note:t.note||"",recur:t.recur||""}}).sort(function(a,b){return tm(a.start)-tm(b.start)}),
  cur=isT?list.filter(function(t){var s=tm(t.start);return !t.done&&s<=nm&&nm<s+t.dur})[0]:null,
  dn=list.filter(function(t){return t.done}).length,planned=list.reduce(function(m,t){return m+t.dur},0);
  $("sum").textContent=list.length?dn+" of "+list.length+" done"+(isT?"":" · "+dur(planned)+" planned"):(isT?"Nothing planned yet":"Nothing planned this day");
@@ -234,9 +301,9 @@ function render(){
  list.forEach(function(t){var s=tm(t.start),e=s+t.dur;if(c2.length&&s>=e2)fl();
   var li=0;while(l2[li]!==undefined&&l2[li]>s)li++;l2[li]=e;e2=c2.length?Math.max(e2,e):e;c2.push({t:t,l:li,n:1,s:s,e:e})});fl();
  all.forEach(function(x){var t=x.t,h=Math.max(38,(x.e-x.s)*PPM-3),w=100/x.n;
-  html+='<button class="blk c-'+t.cat+(t.done?" done":"")+(cur&&cur.id===t.id?" cur":"")+(h<56?" sm":"")+'" data-id="'+t.id+'" style="top:'+(x.s-S)*PPM+'px;height:'+h+'px;left:calc('+(x.l*w)+'% + '+(x.l?3:0)+'px);width:calc('+w+'% - '+(x.n>1?3:0)+'px)"><b>'+CATS[t.cat][0]+" "+esc(t.title)+'</b><span>'+f12(x.s)+' – '+f12(x.e)+' · '+dur(t.dur)+'</span></button>'});
+  html+='<button class="blk c-'+t.cat+(t.done?" done":"")+(cur&&cur.id===t.id?" cur":"")+(h<56?" sm":"")+'" data-id="'+t.id+'" style="top:'+(x.s-S)*PPM+'px;height:'+h+'px;left:calc('+(x.l*w)+'% + '+(x.l?3:0)+'px);width:calc('+w+'% - '+(x.n>1?3:0)+'px)"><b>'+CATS[t.cat][0]+" "+esc(t.title)+(t.recur?" 🔁":"")+'</b><span>'+(t.note?esc(t.note):f12(x.s)+' – '+f12(x.e)+' · '+dur(t.dur))+'</span></button>'});
  html+='</div>';
- if(isT&&nm>=S&&nm<=E)html+='<div class="nowl" id="nowl" style="top:'+(nm-S)*PPM+'px"><span>'+f12(Math.floor(nm))+'</span></div>';
+ if(isT&&nm>=S&&nm<=E)html+='<div class="nowl" id="nowl" style="top:'+(nm-S)*PPM+'px"><span>'+f12(Math.floor(nm))+'</span><button class="nowbtn" id="nowbtn" type="button" aria-label="Start focus timer"></button></div>';
  html+='</div>';
  if(!list.length)html+='<p class="empty">Tap Add task to place something on the line.</p>';
  $("tl").innerHTML=html;
@@ -255,6 +322,9 @@ $("jump").onclick=function(){if(sel!==today){go(today,true)}else{var nl=$("nowl"
 $("cats").innerHTML=Object.keys(CATS).map(function(k){return '<button type="button" class="chip cat c-'+k+'" data-k="'+k+'">'+CATS[k][0]+" "+CATS[k][1]+'</button>'}).join("");
 function syncCat(){[].forEach.call($("cats").children,function(c){c.classList.toggle("on",c.dataset.k===cat)})}
 $("cats").onclick=function(e){var c=e.target.closest(".cat");if(c){cat=c.dataset.k;syncCat()}};
+$("reps").innerHTML=Object.keys(REPS).map(function(k){return '<button type="button" class="chip rchip" data-k="'+k+'">'+REPS[k]+'</button>'}).join("");
+function syncRep(){[].forEach.call($("reps").children,function(c){c.classList.toggle("on",c.dataset.k===rep)})}
+$("reps").onclick=function(e){var c=e.target.closest(".rchip");if(c){rep=c.dataset.k;syncRep()}};
 [15,30,45,60,90].forEach(function(v){var b=document.createElement("button");b.type="button";b.className="chip dchip";b.dataset.v=v;b.textContent=dur(v);$("chips").appendChild(b)});
 function syncDur(){var v=+$("du").value;[].forEach.call($("chips").children,function(c){c.classList.toggle("on",+c.dataset.v===v)})}
 $("chips").onclick=function(e){var c=e.target.closest(".dchip");if(c){$("du").value=c.dataset.v;syncDur()}};
@@ -264,8 +334,8 @@ function showScrim(){$("scrim").classList.add("on")}
 function closeAll(){$("scrim").classList.remove("on");$("sheet").classList.remove("on");$("menu").classList.remove("on");menuId=null;if(opener&&opener.focus)opener.focus()}
 function openSheet(t){opener=document.activeElement;editId=t?t.id:null;$("sh").textContent=t?"Edit task":"New task";
  var n=Math.ceil(nowMin()/5)*5;
- cat=t?t.cat:"study";$("ti").value=t?t.title:"";$("dt").value=t?t.date:sel;$("st").value=t?t.start:(sel===today?hm(Math.min(n,1435)):"09:00");$("du").value=t?t.dur:30;$("err").textContent="";
- syncCat();syncDur();$("menu").classList.remove("on");showScrim();$("sheet").classList.add("on");if(!t)setTimeout(function(){$("ti").focus()},330)}
+ cat=t?t.cat:"study";rep=t&&t.recur?t.recur:"once";$("ti").value=t?t.title:"";$("nt").value=t?(t.note||""):"";$("dt").value=t?t.date:sel;$("st").value=t?t.start:(sel===today?hm(Math.min(n,1435)):"09:00");$("du").value=t?t.dur:30;$("err").textContent="";
+ syncCat();syncDur();syncRep();$("menu").classList.remove("on");showScrim();$("sheet").classList.add("on");if(!t)setTimeout(function(){$("ti").focus()},330)}
 $("add").onclick=function(){openSheet(null)};$("cancel").onclick=closeAll;$("scrim").onclick=closeAll;$("mcancel").onclick=closeAll;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
 $("save").onclick=function(){
@@ -275,12 +345,13 @@ $("save").onclick=function(){
  if(!st){$("err").textContent="Choose a start time.";return}
  if(!(du>=5&&du<=720)){$("err").textContent="Duration must be between 5 and 720 minutes.";return}
  if(tm(st)+du>1440){$("err").textContent="This task must finish before midnight.";return}
- if(dt<today){$("err").textContent="That date has already passed.";return}
+ if(dt<today){var oe=editId?find(editId):null;if(!(oe&&oe.recur)){$("err").textContent="That date has already passed.";return}}
  if(dt===today&&tm(st)<Math.floor(nowMin())){var ot=editId?tasks.filter(function(x){return x.id===editId})[0]:null;
   if(!(ot&&ot.date===dt&&tm(ot.start)===tm(st))){$("err").textContent="That time has already passed. Pick a time from now on.";return}}
- var wasEdit=!!editId;
- if(editId){var t=tasks.filter(function(x){return x.id===editId})[0];t.title=title;t.date=dt;t.start=st;t.dur=du;t.cat=cat}
- else{var id=tasks.reduce(function(m,t){return Math.max(m,t.id)},0)+1;tasks.push({id:id,title:title,cat:cat,date:dt,start:st,dur:du,done:false})}
+ var note=$("nt").value.trim(),rc=rep==="once"?"":rep,wasEdit=!!editId;
+ if(editId){var t=tasks.filter(function(x){return x.id===editId})[0];t.title=title;t.date=dt;t.start=st;t.dur=du;t.cat=cat;t.note=note;
+  if(rc){t.recur=rc;if(!t.doneMap)t.doneMap={}}else{if(t.recur)t.done=!!(t.doneMap&&t.doneMap[t.date]);t.recur="";delete t.doneMap}}
+ else{var id=tasks.reduce(function(m,t){return Math.max(m,t.id)},0)+1;var nw={id:id,title:title,cat:cat,date:dt,start:st,dur:du,done:false,note:note};if(rc){nw.recur=rc;nw.doneMap={}}tasks.push(nw)}
  save();closeAll();
  if(dt!==sel){go(dt,true)}else{renderStrip(false);render()}
  toast(wasEdit?"Task updated":"Task added",false)};
@@ -289,11 +360,12 @@ $("sheet").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.t
 /* long-press menu */
 function find(id){return tasks.filter(function(x){return x.id===id})[0]}
 function openMenu(id){var t=find(id);if(!t||menuId===id)return;opener=document.activeElement;menuId=id;
- $("mt").textContent=CATS[t.cat][0]+" "+t.title;$("ms").textContent=f12(tm(t.start))+" – "+f12(tm(t.start)+t.dur)+" · "+dur(t.dur);
- $("mdone").textContent=t.done?"Mark as not done":"Mark done";
+ $("mt").textContent=CATS[t.cat][0]+" "+t.title;$("ms").textContent=f12(tm(t.start))+" – "+f12(tm(t.start)+t.dur)+" · "+dur(t.dur)+(t.recur?" · "+REPS[t.recur]:"");
+ $("mn").textContent=t.note||"";$("mn").style.display=t.note?"":"none";
+ $("mdone").textContent=occDone(t,sel)?"Mark as not done":"Mark done";
  try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}
  showScrim();$("menu").classList.add("on")}
-$("mdone").onclick=function(){var t=find(menuId);if(t){t.done=!t.done;save();closeAll();render()}};
+$("mdone").onclick=function(){var t=find(menuId);if(t){if(t.recur){t.doneMap=t.doneMap||{};if(t.doneMap[sel])delete t.doneMap[sel];else t.doneMap[sel]=1}else{t.done=!t.done}save();closeAll();render()}};
 $("medit").onclick=function(){var t=find(menuId);if(t)openSheet(t)};
 $("mdel").onclick=function(){var i=tasks.findIndex(function(x){return x.id===menuId});if(i>=0){lastDel=tasks.splice(i,1)[0];save();closeAll();renderStrip(false);render();toast("Task deleted",true)}};
 var T=$("tl"),sx=0,sy=0;
@@ -309,6 +381,34 @@ T.addEventListener("click",function(e){var b=e.target.closest(".blk");if(b&&e.de
 var tt;function toast(m,u){$("tmsg").textContent=m;$("undo").style.display=u?"":"none";var t=$("toast");t.classList.remove("run");void t.offsetWidth;t.classList.add("on");if(u)t.classList.add("run");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on","run")},u?5000:2500)}
 $("undo").onclick=function(){if(lastDel){tasks.push(lastDel);lastDel=null;save();renderStrip(false);render()}clearTimeout(tt);$("toast").classList.remove("on","run")};
 
+/* focus timer */
+var TCH=[15,25,45,60,90],tsel=25,fT=null,wakeLock=null;
+$("tchips").innerHTML=TCH.map(function(m){return '<button type="button" class="chip tchip" data-m="'+m+'">'+m+" min</button>"}).join("");
+function syncTchips(){var v=parseInt($("tmin").value,10);[].forEach.call($("tchips").children,function(c){c.classList.toggle("on",!v&&+c.dataset.m===tsel)})}
+$("tchips").onclick=function(e){var c=e.target.closest(".tchip");if(c){tsel=+c.dataset.m;$("tmin").value="";syncTchips();$("terr").textContent=""}};
+$("tmin").addEventListener("input",syncTchips);
+function currentOcc(){var td=ymd(new Date()),nm=nowMin(),best=null;tasks.forEach(function(t){if(occursOn(t,td)){var s=tm(t.start),e=s+t.dur;if(nm>=s&&nm<e)best={title:t.title,remain:Math.max(1,Math.ceil(e-nm))}}});return best}
+function openTimer(){var c=currentOcc();tsel=c?c.remain:25;$("tmin").value="";$("terr").textContent="";$("ttask").textContent=c?("Current task: "+c.title+" — "+c.remain+" min left"):"";syncTchips();$("tsheet").classList.add("open")}
+function closeTimer(){$("tsheet").classList.remove("open")}
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="nowbtn")openTimer()});
+$("tcancel").onclick=closeTimer;
+$("tsheet").addEventListener("click",function(e){if(e.target===$("tsheet"))closeTimer()});
+$("tstart").onclick=function(){var v=parseInt($("tmin").value,10),m=v||tsel;if(!m||m<1||m>480){$("terr").textContent="Enter 1 to 480 minutes.";return}var c=currentOcc();closeTimer();startFocus(m,c?c.title:"Focus")};
+function fmtT(s){s=Math.max(0,s);var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function startFocus(mins,title){fT={total:mins*60,remain:mins*60,endAt:Date.now()+mins*60000,run:true,iv:null};
+ $("ftitle").textContent=title;$("fpause").textContent="Pause";$("fpause").style.display="";$("fdone").textContent="Done";
+ $("fscreen").classList.add("open");drawF();fT.iv=setInterval(tickF,250);
+ var el=$("fscreen");if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
+ if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){wakeLock=w}).catch(function(){})}
+function drawF(){if(!fT)return;var r=Math.max(0,fT.remain);$("ftime").textContent=fmtT(Math.ceil(r));$("fprog").style.strokeDashoffset=(326.73*(1-(fT.total?r/fT.total:0))).toFixed(1)}
+function tickF(){if(!fT||!fT.run)return;fT.remain=(fT.endAt-Date.now())/1000;if(fT.remain<=0){fT.remain=0;drawF();finishF();return}drawF()}
+function finishF(){if(fT.iv)clearInterval(fT.iv);fT.run=false;$("ftitle").textContent="Time up 🎉";$("fpause").style.display="none";$("fdone").textContent="Close";if(navigator.vibrate)navigator.vibrate([120,60,120])}
+function closeFocus(){if(fT&&fT.iv)clearInterval(fT.iv);fT=null;$("fscreen").classList.remove("open");if(document.fullscreenElement)document.exitFullscreen().catch(function(){});if(wakeLock){wakeLock.release().catch(function(){});wakeLock=null}}
+$("fpause").onclick=function(){if(!fT)return;if(fT.run){fT.remain=Math.max(0,(fT.endAt-Date.now())/1000);fT.run=false;$("fpause").textContent="Resume";drawF()}else{fT.endAt=Date.now()+fT.remain*1000;fT.run=true;$("fpause").textContent="Pause"}};
+$("fdone").onclick=function(){var done0=fT&&fT.remain===0&&!fT.run;closeFocus();if(!done0)toast("Focus session ended",false)};
+$("fx").onclick=function(){closeFocus()};
+$("ffull").onclick=function(){if(document.fullscreenElement)document.exitFullscreen().catch(function(){});else{var el=$("fscreen");if(el.requestFullscreen)el.requestFullscreen().catch(function(){})}};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("fscreen").classList.contains("open"))closeFocus();else if($("tsheet").classList.contains("open"))closeTimer()}});
 function tick(){var t=ymd(new Date());if(t!==today){var was=sel===today;today=t;$("dt").min=today;$("pick").min=today;if(was)sel=today;renderStrip(false)}if(!pressing&&menuId===null)render()}
 renderStrip(false);render();setInterval(tick,15000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
