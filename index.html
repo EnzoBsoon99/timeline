@@ -218,7 +218,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div class="mn" id="mn"></div>
   <button class="go sec" id="mdone">Mark done</button>
   <button class="go sec" id="medit">Edit</button>
-  <button class="go sec" id="mkasam">🔒 Kal ki kasam</button>
+  <button class="go sec" id="mkasam">🔒 Set kasam</button>
   <button class="go dng" id="mdel">Delete</button>
   <button class="go alt" id="mcancel">Cancel</button>
 </div>
@@ -284,7 +284,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <div class="tsheet" id="psheet" role="dialog" aria-modal="true" aria-label="Parking list">
  <div class="tcard">
   <div class="tt">🅿️ Parking list</div>
-  <div class="tsub">Chhote kaam jo kabhi bhi kisi khaali gap me fit ho jayein.</div>
+  <div class="tsub">Small tasks that can drop into any free gap.</div>
   <div id="parklist"></div>
   <label for="pti">New parked task</label>
   <input id="pti" maxlength="60" placeholder="e.g. Notes revise karna" autocomplete="off">
@@ -303,20 +303,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
  <div class="tcard">
   <div class="tt">🏦 Time Bank</div>
   <div class="tsub" id="bsub">Balance: 0 min</div>
-  <div class="tsub">Task time se pehle khatm karo — bache minute yaha jama hote hain. Bank se break lo, break is din ke agle khaali gap me lagega.</div>
+  <div class="tsub">Finish a task early and the leftover minutes land here. Spend them on a break — it lands in this day's next free gap.</div>
   <div class="chips" id="bchips"></div>
   <div class="err" id="berr"></div>
   <div class="row">
    <button class="btn ghost" id="bclose" type="button">Close</button>
-   <button class="btn" id="bspend" type="button">Break lo</button>
+   <button class="btn" id="bspend" type="button">Take break</button>
   </div>
  </div>
 </div>
 <div class="tsheet" id="usheet" role="dialog" aria-modal="true" aria-label="Free session">
  <div class="tcard">
   <div class="tt">⏱ Free session</div>
-  <div class="tsub">Bina plan ke shuru karo — rukne par session khud ek done block bankar timeline par lag jayega.</div>
-  <label for="uti">Session ka naam</label>
+  <div class="tsub">Start without a plan — when you finish, the session becomes a done block on your timeline.</div>
+  <label for="uti">Session name</label>
   <input id="uti" maxlength="60" placeholder="e.g. Revision" autocomplete="off">
   <label for="ucat">Type</label>
   <select id="ucat"></select>
@@ -379,7 +379,7 @@ function render(){
  }else{var h2,p3;
   if(isT){var nx=list.filter(function(t){return !t.done&&tm(t.start)>nm})[0];h2=nx?"Free for now":(list.length?"All clear":"Nothing running");p3=nx?"Next: "+esc(nx.title)+" in "+dur(Math.ceil(tm(nx.start)-nm)):(list.length?"No more tasks today.":"Add a task to start your day.")}
   else{h2=list.length?list.length+(list.length===1?" task":" tasks"):"An open day";p3=list.length?dur(planned)+" planned · "+dn+" done":"Add a task for this day."}
-  if(meta.rest[sel]){h2="🌴 Rest day";p3="Aaj aaram karo — saare tasks kal par shift hain."}
+  if(meta.rest[sel]){h2="🌴 Rest day";p3="Take it easy today — all tasks moved to tomorrow."}
   $("focus").innerHTML='<div class="focus"><div class="free"><h2>'+h2+'</h2><p>'+p3+'</p></div></div>'}
 
  var S,E;
@@ -466,7 +466,7 @@ function openMenu(id){var t=find(id);if(!t||menuId===id)return;opener=document.a
  $("mt").textContent=CATS[t.cat][0]+" "+t.title;$("ms").textContent=f12(tm(t.start))+" – "+f12(tm(t.start)+t.dur)+" · "+dur(t.dur)+(t.recur?" · "+REPS[t.recur]:"");
  $("mn").textContent=t.note||"";$("mn").style.display=t.note?"":"none";
  $("mdone").textContent=occDone(t,sel)?"Mark as not done":"Mark done";
- var kb=$("mkasam");if(t.recur){kb.style.display="none"}else{kb.style.display="";kb.textContent=meta.kasam[t.date]===t.id?"🔓 Kasam hatao":"🔒 Is din ki kasam"}
+ var kb=$("mkasam");if(t.recur){kb.style.display="none"}else{kb.style.display="";kb.textContent=meta.kasam[t.date]===t.id?"🔓 Remove kasam":"🔒 Kasam for this day"}
  try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}
  showScrim();$("menu").classList.add("on")}
 $("mdone").onclick=function(){var t=find(menuId);if(t){var wasD=occDone(t,sel);
@@ -477,14 +477,14 @@ $("mdone").onclick=function(){var t=find(menuId);if(t){var wasD=occDone(t,sel);
   saveMeta()}
  save();closeAll();render();
  if(justDone){var dl=tasks.filter(function(x){return occursOn(x,sel)}),allD=dl.length>0&&dl.every(function(x){return occDone(x,sel)});
-  if(allD){confetti();if(navigator.vibrate)navigator.vibrate(70);toast("Day complete 🎉 Sab tasks ho gaye!",false)}
-  else if(earned>0)toast("+"+earned+" min Time Bank me jama 🏦",false)}}};
+  if(allD){confetti();if(navigator.vibrate)navigator.vibrate(70);toast("Day complete 🎉 All tasks done!",false)}
+  else if(earned>0)toast("+"+earned+" min added to your Time Bank 🏦",false)}}};
 function confetti(){var cols=["#4796e3","#9b72cb","#d96570","#f2b26b","#57d9a3"];for(var i=0;i<70;i++){var s=document.createElement("i");s.className="cf";s.style.left=(50+(Math.random()*44-22))+"%";s.style.background=cols[i%5];s.style.transform="rotate("+(Math.random()*360)+"deg)";s.style.animationDelay=(Math.random()*.18)+"s";document.body.appendChild(s);(function(el){setTimeout(function(){el.remove()},2900)})(s)}}
 $("medit").onclick=function(){var t=find(menuId);if(t)openSheet(t)};
 $("mkasam").onclick=function(){var t=find(menuId);if(!t)return;
- if(meta.kasam[t.date]===t.id){delete meta.kasam[t.date];saveMeta();closeAll();render();toast("Kasam hata di 🔓",false)}
- else{meta.kasam[t.date]=t.id;saveMeta();closeAll();render();toast("🔒 Kasam lag gayi — ye task delete nahi hoga, done karke raho",false)}};
-$("mdel").onclick=function(){var t=find(menuId);if(t&&meta.kasam[t.date]===t.id&&!occDone(t,sel)){closeAll();toast("Ye kasam wala task hai — pehle done karo 🔒",false);return}
+ if(meta.kasam[t.date]===t.id){delete meta.kasam[t.date];saveMeta();closeAll();render();toast("Kasam removed 🔓",false)}
+ else{meta.kasam[t.date]=t.id;saveMeta();closeAll();render();toast("🔒 Kasam set — this task can't be deleted until it's done",false)}};
+$("mdel").onclick=function(){var t=find(menuId);if(t&&meta.kasam[t.date]===t.id&&!occDone(t,sel)){closeAll();toast("This is a kasam task — finish it first 🔒",false);return}
  var i=tasks.findIndex(function(x){return x.id===menuId});if(i>=0){lastDel=tasks.splice(i,1)[0];save();closeAll();renderStrip(false);render();toast("Task deleted",true)}};
 var T=$("tl"),sx=0,sy=0;
 T.addEventListener("pointerdown",function(e){var b=e.target.closest(".blk");if(!b)return;sx=e.clientX;sy=e.clientY;pressing=true;b.classList.add("press");
@@ -501,7 +501,7 @@ $("undo").onclick=function(){if(lastDel){tasks.push(lastDel);lastDel=null;save()
 
 /* share this day as an image */
 var CATCOL={study:"#7a5cf0",work:"#3aa9f0",fit:"#39c07a",break:"#e8a13a",me:"#e56ba1"};
-$("sharebar").onclick=function(){try{shareDay()}catch(e){toast("Share nahi ho paya",false)}};
+$("sharebar").onclick=function(){try{shareDay()}catch(e){toast("Couldn't share this day",false)}};
 function shareDay(){var list=tasks.filter(function(t){return occursOn(t,sel)}).map(function(t){return{t:t,s:tm(t.start),done:occDone(t,sel)}}).sort(function(a,b){return a.s-b.s});
  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");
  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0a0d1c");g.addColorStop(1,"#1a1440");x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -560,7 +560,7 @@ $("fpause").onclick=function(){if(!fT)return;
  if(fT.mode==="up"){if(fT.run){fT.acc=liveRemain();fT.run=false;$("fpause").textContent="Resume"}else{fT.startStamp=Date.now();fT.run=true;$("fpause").textContent="Pause"}drawF();return}
  if(fT.run){fT.remain=Math.max(0,(fT.endAt-Date.now())/1000);fT.run=false;$("fpause").textContent="Resume";drawF()}else{fT.endAt=Date.now()+fT.remain*1000;fT.run=true;$("fpause").textContent="Pause"}};
 $("fdone").onclick=function(){if(fT&&fT.mode==="up"){finishUp();return}var done0=fT&&fT.remain===0&&!fT.run;closeFocus();if(!done0)toast("Focus session ended",false)};
-$("fx").onclick=function(){var wasUp=fT&&fT.mode==="up";closeFocus();if(wasUp)toast("Session discard ho gaya",false)};
+$("fx").onclick=function(){var wasUp=fT&&fT.mode==="up";closeFocus();if(wasUp)toast("Session discarded",false)};
 $("ffull").onclick=function(){if(document.fullscreenElement)document.exitFullscreen().catch(function(){});else{var el=$("fscreen");if(el.requestFullscreen)el.requestFullscreen().catch(function(){})}};
 /* rain sound — generated live with WebAudio, no audio file needed */
 var rainCtx=null,rainGain=null,rainOn=false;
@@ -586,34 +586,34 @@ function shOpen(id){$(id).classList.add("open")}
 function shClose(id){$(id).classList.remove("open")}
 ["psheet","bsheet","usheet"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))shClose(id)})});
 /* ghost day */
-$("ghostbtn").onclick=function(){meta.ghost=!meta.ghost;saveMeta();syncUtil();render();toast(meta.ghost?"👻 Ghost on — pichhle hafte ka same din peeche dikhega":"Ghost off",false)};
+$("ghostbtn").onclick=function(){meta.ghost=!meta.ghost;saveMeta();syncUtil();render();toast(meta.ghost?"👻 Ghost on — last week's same day now shows behind today":"Ghost off",false)};
 /* rest day */
 $("restbtn").onclick=function(){var b=$("restbtn");
- if(meta.rest[sel]){delete meta.rest[sel];saveMeta();render();toast("Rest day hata diya",false);return}
+ if(meta.rest[sel]){delete meta.rest[sel];saveMeta();render();toast("Rest day removed",false);return}
  if(b.dataset.arm){delete b.dataset.arm;var nx=ymd(new Date(pd(sel).getTime()+86400000));
   tasks.forEach(function(t){if(!t.recur&&t.date===sel)t.date=nx});
-  meta.rest[sel]=1;save();saveMeta();render();toast("🌴 Rest day! Tasks kal par shift ho gaye",false)}
- else{b.dataset.arm="1";b.textContent="🆘 Pakka? Ek tap aur";setTimeout(function(){delete b.dataset.arm;syncUtil()},2600)}};
+  meta.rest[sel]=1;save();saveMeta();render();toast("🌴 Rest day! Tasks moved to tomorrow",false)}
+ else{b.dataset.arm="1";b.textContent="🆘 Sure? Tap once more";setTimeout(function(){delete b.dataset.arm;syncUtil()},2600)}};
 /* parking list */
 function catOptions(selV){return Object.keys(CATS).map(function(k){return '<option value="'+k+'"'+(k===selV?" selected":"")+'>'+CATS[k][0]+" "+CATS[k][1]+"</option>"}).join("")}
 $("pcat").innerHTML=catOptions("study");$("ucat").innerHTML=catOptions("study");
 function renderPark(){var h="";
- if(!meta.park.length)h='<div class="pempty">Kuch park nahi hai abhi. Chhote kaam yaha daal do.</div>';
+ if(!meta.park.length)h='<div class="pempty">Nothing parked yet. Add your small tasks here.</div>';
  meta.park.forEach(function(p,i){h+='<div class="prow"><span class="pdot c-'+p.cat+'"></span><div class="pmid"><b>'+esc(p.title)+'</b><small>'+dur(p.dur)+'</small></div><button type="button" data-fit="'+i+'">Fit in day</button><button type="button" class="px" data-del="'+i+'" aria-label="Remove">✕</button></div>'});
  $("parklist").innerHTML=h}
 $("parkbtn").onclick=function(){renderPark();$("perr").textContent="";shOpen("psheet")};
 $("pclose").onclick=function(){shClose("psheet")};
 $("padd").onclick=function(){var ti=$("pti").value.trim(),du=Math.round(+$("pdu").value);
- if(!ti){$("perr").textContent="Naam likho pehle.";return}
- if(!(du>=5&&du<=240)){$("perr").textContent="Minutes 5 se 240 ke beech rakho.";return}
- meta.park.push({title:ti,dur:du,cat:$("pcat").value});saveMeta();$("pti").value="";$("perr").textContent="";renderPark();toast("Park ho gaya 🅿️",false)};
+ if(!ti){$("perr").textContent="Give it a name first.";return}
+ if(!(du>=5&&du<=240)){$("perr").textContent="Keep minutes between 5 and 240.";return}
+ meta.park.push({title:ti,dur:du,cat:$("pcat").value});saveMeta();$("pti").value="";$("perr").textContent="";renderPark();toast("Parked 🅿️",false)};
 $("parklist").onclick=function(e){var f=e.target.closest("[data-fit]"),d=e.target.closest("[data-del]");
  if(d){meta.park.splice(+d.dataset.del,1);saveMeta();renderPark();return}
  if(f){var p=meta.park[+f.dataset.fit];if(!p)return;var g=findGap(sel,p.dur);
-  if(g<0){toast("Is din me "+dur(p.dur)+" ka gap nahi mila",false);return}
+  if(g<0){toast("No "+dur(p.dur)+" gap found on this day",false);return}
   var id=tasks.reduce(function(m,t){return Math.max(m,t.id)},0)+1;
   tasks.push({id:id,title:p.title,cat:p.cat,date:sel,start:hm(g),dur:p.dur,done:false,note:""});
-  meta.park.splice(+f.dataset.fit,1);save();saveMeta();renderPark();render();toast("Gap me fit ho gaya ✓ "+f12(g)+" se",false)}};
+  meta.park.splice(+f.dataset.fit,1);save();saveMeta();renderPark();render();toast("Fitted into the gap ✓ from "+f12(g),false)}};
 /* time bank */
 var BCH=[10,15,30,45],bsel=15;
 $("bchips").innerHTML=BCH.map(function(m){return '<button type="button" class="chip bchip" data-m="'+m+'">'+m+" min</button>"}).join("");
@@ -622,11 +622,11 @@ $("bchips").onclick=function(e){var c=e.target.closest(".bchip");if(c){bsel=+c.d
 $("bankbtn").onclick=function(){$("bsub").textContent="Balance: "+meta.bank+" min";$("berr").textContent="";syncBchips();shOpen("bsheet")};
 $("bclose").onclick=function(){shClose("bsheet")};
 $("bspend").onclick=function(){
- if(bsel>meta.bank){$("berr").textContent="Bank me sirf "+meta.bank+" min hain.";return}
- var g=findGap(sel,bsel);if(g<0){$("berr").textContent="Is din me "+bsel+" min ka gap nahi mila.";return}
+ if(bsel>meta.bank){$("berr").textContent="Your bank only has "+meta.bank+" min.";return}
+ var g=findGap(sel,bsel);if(g<0){$("berr").textContent="No "+bsel+" min gap found on this day.";return}
  var id=tasks.reduce(function(m,t){return Math.max(m,t.id)},0)+1;
  tasks.push({id:id,title:"Break 🏦",cat:"break",date:sel,start:hm(g),dur:bsel,done:false,note:""});
- meta.bank-=bsel;save();saveMeta();shClose("bsheet");render();toast("Break lag gaya ✓ "+f12(g)+" se, "+bsel+" min",false)};
+ meta.bank-=bsel;save();saveMeta();shClose("bsheet");render();toast("Break added ✓ from "+f12(g)+", "+bsel+" min",false)};
 /* free session (count-up) */
 $("freebtn").onclick=function(){shOpen("usheet")};
 $("uclose").onclick=function(){shClose("usheet")};
@@ -642,8 +642,8 @@ function finishUp(){var acc=liveRemain(),title=fT.title,cat2=fT.cat;closeFocus()
   if(sm+mins>1440)mins=1440-sm;
   var id=tasks.reduce(function(m,t){return Math.max(m,t.id)},0)+1;
   tasks.push({id:id,title:title,cat:cat2,date:ymd(new Date()),start:hm(sm),dur:mins,done:true,note:""});
-  save();render();toast("Session timeline par lag gaya ✓ "+dur(mins),false)}
- else toast("Session bahut chhota tha — save nahi kiya",false)}
+  save();render();toast("Session added to your timeline ✓ "+dur(mins),false)}
+ else toast("Session too short — not saved",false)}
 /* monsoon mode */
 var mCtx=null,mGain=null,thT=null,fxRun=false;
 function brownBuf(ctx){var len=2*ctx.sampleRate,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0),last=0;
