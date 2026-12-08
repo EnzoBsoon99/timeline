@@ -119,6 +119,10 @@ header .track{background:rgba(255,255,255,.22)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--grad);color:var(--accent-ink);border:0;border-radius:999px;font:inherit;font-weight:700;padding:15px 30px;min-height:54px;box-shadow:0 12px 32px color-mix(in srgb,var(--accent) 45%,transparent);cursor:pointer;z-index:10;transition:transform .2s}
 .fab:active{transform:translateX(-50%) scale(.96)}
+.edge-arrow{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--gb);background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--text);font-size:27px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:9;opacity:0;pointer-events:none;transition:opacity .45s;padding:0 0 4px}
+.edge-arrow.left{left:8px}
+.edge-arrow.right{right:8px}
+.edge-arrow.show{opacity:1;pointer-events:auto}
 .scrim{position:fixed;inset:0;background:rgba(4,6,16,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
 .scrim.on{opacity:1;pointer-events:auto}
 .sheet,.menu{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;max-height:92vh;overflow-y:auto;background:var(--surface);border:1px solid var(--gb);border-bottom:0;border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:21}
@@ -241,6 +245,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 </main>
 
 <button class="fab" id="add">Add task</button>
+<button class="edge-arrow left" id="arrL" type="button" aria-label="Coming soon">‹</button>
+<button class="edge-arrow right" id="arrR" type="button" aria-label="Focus timer">›</button>
 <div class="scrim" id="scrim"></div>
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -733,12 +739,13 @@ function skyRender(){var d=new Date(),mins=d.getHours()*60+d.getMinutes(),hdr=do
  cfg={dawn:[82,34],day:[58,40],eve:[84,30],night:[62,34]}[ph];
  orb.style.left=(8+pr*84)+"%";orb.style.top=(cfg[0]-Math.sin(pr*Math.PI)*cfg[1])+"%"}
 skyRender();setInterval(skyRender,60000);
-/* main-screen swipes — right: focus timer, left: coming soon */
-function overlayOpen(){return $("fscreen").classList.contains("open")||$("soon").classList.contains("open")||!!document.querySelector(".tsheet.open,.sheet.open,.menu.open")}
-var swX=null,swY=null,swT=0;
-document.addEventListener("pointerdown",function(e){swX=null;if(overlayOpen())return;if(e.target.closest(".days,.utilbar,button,input,select,textarea,a,label"))return;swX=e.clientX;swY=e.clientY;swT=Date.now()});
-document.addEventListener("pointerup",function(e){if(swX===null)return;var dx=e.clientX-swX,dy=e.clientY-swY;swX=null;if(Date.now()-swT>700||overlayOpen())return;
- if(Math.abs(dx)>72&&Math.abs(dx)>Math.abs(dy)*1.7){if(dx>0)openTimer();else $("soon").classList.add("open")}});
+/* side arrows — right: focus timer, left: coming soon; auto-hide after 3 s, reappear on touch */
+var arrT=null;
+function showArrows(){$("arrL").classList.add("show");$("arrR").classList.add("show");clearTimeout(arrT);arrT=setTimeout(function(){$("arrL").classList.remove("show");$("arrR").classList.remove("show")},3000)}
+document.addEventListener("pointerdown",function(){showArrows()});
+$("arrR").onclick=function(){openTimer()};
+$("arrL").onclick=function(){$("soon").classList.add("open")};
+showArrows();
 $("soonx").onclick=function(){$("soon").classList.remove("open")};
 /* focus wallpapers — hold 5 s on the focus screen, then swipe */
 var WP=["focus-bg.jpg","wp1.jpg","wp2.jpg","wp3.jpg","wp4.jpg","wp5.jpg","wp6.jpg","wp7.jpg","wp8.jpg"],
