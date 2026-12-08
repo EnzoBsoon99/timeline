@@ -128,8 +128,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 @keyframes rip{0%{transform:scale(.3);opacity:.8}100%{transform:scale(1.25);opacity:0}}
 .utilbar{display:flex;gap:2px;overflow-x:auto;padding:0 8px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .utilbar::-webkit-scrollbar{display:none}
-.utilbar button{flex:0 0 auto;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:8px 10px;cursor:pointer;border-radius:999px;white-space:nowrap}
-.utilbar button.on{color:var(--text);background:var(--surface2)}
+.utilbar button{flex:0 0 auto;background:var(--surface);border:1px solid var(--gb);color:var(--muted);font:inherit;font-size:13px;padding:9px 13px;cursor:pointer;border-radius:12px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.utilbar button.on{color:var(--text);border-color:var(--accent);background:var(--surface2)}
+#buddybar{position:fixed;top:0;left:0;right:0;height:5px;z-index:90;display:none;background:rgba(255,64,64,.30);box-shadow:0 0 8px rgba(255,64,64,.22)}
+#buddybar.show{display:block}
+#buddybar.both{background:#22ff7a;box-shadow:0 0 14px #22ff7a,0 0 36px rgba(34,255,122,.55)}
+#buddybar.online{background:rgba(255,176,32,.55);box-shadow:0 0 10px rgba(255,176,32,.35)}
 .blk.ghost{background:transparent;border:1.5px dashed color-mix(in srgb,var(--muted) 55%,transparent);color:var(--muted);opacity:.55;box-shadow:none;pointer-events:none}
 .blk.ghost b{font-size:11px;font-weight:600}
 .blk.shrink{border:1.5px dashed #e8a13a}
@@ -201,6 +205,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
    <button type="button" id="ghostbtn">👻 Ghost</button>
    <button type="button" id="parkbtn">🅿️ Parking</button>
    <button type="button" id="freebtn">⏱ Free session</button>
+   <button type="button" id="buddybtn">🤝 Buddy</button>
    <button type="button" id="bankbtn">🏦 Bank · 0 min</button>
    <button type="button" id="restbtn">🆘 Rest day</button>
    <button type="button" id="monbtn">🌧 Monsoon</button>
@@ -323,6 +328,27 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div class="row">
    <button class="btn ghost" id="uclose" type="button">Cancel</button>
    <button class="btn" id="ustart" type="button">Start</button>
+  </div>
+ </div>
+</div>
+<div id="buddybar" aria-hidden="true"></div>
+<div class="tsheet" id="buddysheet" role="dialog" aria-modal="true" aria-label="Study buddy">
+ <div class="tcard">
+  <div class="tt">🤝 Study buddy</div>
+  <div class="tsub" id="buddystat">Not set up yet.</div>
+  <label for="bname">Your name</label>
+  <input id="bname" maxlength="24" placeholder="e.g. Rahul" autocomplete="off">
+  <label for="broom">Room code — the same one your friend enters</label>
+  <input id="broom" maxlength="40" placeholder="e.g. study-room-42" autocomplete="off" autocapitalize="off">
+  <label for="burl">Supabase project URL</label>
+  <input id="burl" placeholder="https://xxxxx.supabase.co" autocomplete="off" autocapitalize="off">
+  <label for="bkey">Supabase anon key</label>
+  <input id="bkey" placeholder="eyJ…" autocomplete="off" autocapitalize="off">
+  <div class="tsub">Send your friend the same URL, anon key and room code — they enter them in their own app. Only the anon key: never the service_role key.</div>
+  <div class="err" id="buderr"></div>
+  <div class="row">
+   <button class="btn ghost" id="budclose" type="button">Close</button>
+   <button class="btn" id="budsave" type="button">Save &amp; connect</button>
   </div>
  </div>
 </div>
@@ -584,7 +610,7 @@ function findGap(dateStr,durM){var occ=tasks.filter(function(t){return occursOn(
  return 1440-cur>=durM?cur:-1}
 function shOpen(id){$(id).classList.add("open")}
 function shClose(id){$(id).classList.remove("open")}
-["psheet","bsheet","usheet"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))shClose(id)})});
+["psheet","bsheet","usheet","buddysheet"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))shClose(id)})});
 /* ghost day */
 $("ghostbtn").onclick=function(){meta.ghost=!meta.ghost;saveMeta();syncUtil();render();toast(meta.ghost?"👻 Ghost on — last week's same day now shows behind today":"Ghost off",false)};
 /* rest day */
@@ -672,6 +698,47 @@ function setMonsoon(on){meta.monsoon=on;saveMeta();syncUtil();var cv=$("rainfx")
 $("monbtn").onclick=function(){setMonsoon(!meta.monsoon);toast(meta.monsoon?"🌧 Monsoon on":"Monsoon off",false)};
 if(meta.monsoon){$("rainfx").classList.add("on");startFx();
  document.addEventListener("pointerdown",function h(){document.removeEventListener("pointerdown",h);if(meta.monsoon)startMonsoonAudio()})}
+/* study buddy presence — Supabase Realtime public channel (anon key) */
+if(!meta.buddy)meta.buddy={url:"",key:"",room:"",name:"",id:""};
+if(!meta.buddy.id){meta.buddy.id="u"+Math.random().toString(36).slice(2,10);saveMeta()}
+var bWS=null,bRef=0,bHB=null,bState={},bSent=null,bConn=false;
+function bStudying(){return !!(fT&&fT.run)}
+function bConfigured(){var b=meta.buddy;return !!(b.url&&b.key&&b.room)}
+function bTopic(){return "realtime:buddy-"+meta.buddy.room}
+function bSend(o){if(bWS&&bWS.readyState===1){o.ref=String(++bRef);try{bWS.send(JSON.stringify(o))}catch(e){}}}
+function bTrack(){bSent=bStudying();bSend({topic:bTopic(),event:"presence",payload:{type:"track",event:"",payload:{name:meta.buddy.name||"Buddy",studying:bSent,ts:Date.now()}}})}
+function bBuddy(){var me=meta.buddy.id,on=false,st=false;
+ Object.keys(bState).forEach(function(k){if(k===me)return;var ms=(bState[k]&&bState[k].metas)||[];if(ms.length){on=true;for(var i=0;i<ms.length;i++)if(ms[i].studying)st=true}});
+ return{on:on,studying:st}}
+function bBar(){var bar=$("buddybar");if(!bConfigured()){bar.className="";bar.removeAttribute("title");return}
+ var bb=bBuddy(),both=bb.studying&&bStudying();
+ bar.className="show"+(both?" both":(bb.on?" online":""));
+ bar.title=both?"You and your buddy are studying together":(bb.on?"Buddy is online":"Buddy is away")}
+function bStat(){var el=$("buddystat");if(!el)return;
+ if(!bConfigured()){el.textContent="Not set up yet — fill every field, then tap Save & connect.";return}
+ var bb=bBuddy();
+ el.textContent=!bConn?"Connecting…":(bb.studying?"🟢 Buddy is studying right now.":(bb.on?"🟡 Buddy is online, not studying.":"🔴 Buddy is away."))}
+function bConnect(){if(!bConfigured()){bBar();return}
+ if(bWS){var old=bWS;bWS=null;try{old.close()}catch(e){}}
+ bState={};bConn=false;bSent=null;
+ var base=meta.buddy.url.replace(/\/+$/,"").replace(/^http/,"ws");
+ var ws;try{ws=new WebSocket(base+"/realtime/v1/websocket?apikey="+encodeURIComponent(meta.buddy.key)+"&vsn=1.0.0")}catch(e){return}
+ bWS=ws;
+ ws.onopen=function(){bSend({topic:bTopic(),event:"phx_join",payload:{config:{broadcast:{ack:false,self:false},presence:{key:meta.buddy.id},private:false}}})};
+ ws.onmessage=function(ev){var m;try{m=JSON.parse(ev.data)}catch(e){return}
+  if(m.topic===bTopic()&&m.event==="phx_reply"&&m.payload&&m.payload.status==="ok"){bConn=true;bTrack();clearInterval(bHB);bHB=setInterval(function(){bSend({topic:"phoenix",event:"heartbeat",payload:{}})},25000)}
+  else if(m.event==="presence_state"){bState=m.payload||{}}
+  else if(m.event==="presence_diff"){var d=m.payload||{},j=d.joins||{},l=d.leaves||{};Object.keys(j).forEach(function(k){bState[k]=j[k]});Object.keys(l).forEach(function(k){delete bState[k]})}
+  bBar();bStat()};
+ ws.onclose=function(){if(bWS!==ws)return;bConn=false;clearInterval(bHB);bBar();bStat();setTimeout(function(){if(bWS===ws)bConnect()},5000)};
+ ws.onerror=function(){try{ws.close()}catch(e){}}}
+setInterval(function(){if(bConfigured()&&bConn&&bSent!==bStudying())bTrack();bBar()},2000);
+$("buddybtn").onclick=function(){var b=meta.buddy;$("bname").value=b.name||"";$("broom").value=b.room||"";$("burl").value=b.url||"";$("bkey").value=b.key||"";$("buderr").textContent="";bStat();shOpen("buddysheet")};
+$("budclose").onclick=function(){shClose("buddysheet")};
+$("budsave").onclick=function(){var b=meta.buddy;b.name=$("bname").value.trim();b.room=$("broom").value.trim().replace(/\s+/g,"-");b.url=$("burl").value.trim();b.key=$("bkey").value.trim();
+ if(!bConfigured()){$("buderr").textContent="Room code, project URL and anon key — all three are needed.";return}
+ saveMeta();shClose("buddysheet");bConnect();toast("Buddy: connecting…",false)};
+bConnect();bBar();
 syncUtil();
 function tick(){var t=ymd(new Date());if(t!==today){var was=sel===today;today=t;$("dt").min=today;$("pick").min=today;if(was)sel=today;renderStrip(false)}if(!pressing&&menuId===null)render()}
 renderStrip(false);render();setInterval(tick,15000);
