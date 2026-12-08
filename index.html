@@ -209,6 +209,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .wpdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
 .wpdots i.on{background:#fff}
 #wpdone{background:#fff;color:#111;border:0;border-radius:999px;font:inherit;font-weight:700;padding:6px 14px;cursor:pointer}
+.wpnav{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);width:34px;height:34px;border-radius:50%;font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;flex:none}
 .wphint{position:absolute;top:calc(66px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);color:#fff;background:rgba(8,10,20,.5);padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:4;white-space:nowrap}
 .wphint.on{opacity:1}
 .tcard select{width:100%;background:var(--surface2);border:1px solid var(--gb);border-radius:12px;color:var(--text);font:inherit;padding:12px}
@@ -324,8 +325,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   </div>
   <button class="ffull" id="ffull" type="button">⛶ Full screen</button>
  </div>
- <div class="wphint" id="wphint">Swipe left or right to change wallpaper</div>
- <div class="wpbar" id="wpbar"><span id="wpname">Cabin</span><div class="wpdots" id="wpdots"></div><button type="button" id="wpdone">Done</button></div>
+ <div class="wphint" id="wphint">Tap the arrows to change the wallpaper</div>
+ <div class="wpbar" id="wpbar"><button type="button" class="wpnav" id="wpprev" aria-label="Previous wallpaper">‹</button><span id="wpname">Cabin</span><div class="wpdots" id="wpdots"></div><button type="button" class="wpnav" id="wpnext" aria-label="Next wallpaper">›</button><button type="button" id="wpdone">Done</button></div>
 </div>
 <div class="fscreen" id="soon" role="dialog" aria-modal="true" aria-label="Coming soon">
  <button class="fx" id="soonx" type="button" aria-label="Close">✕</button>
@@ -760,8 +761,9 @@ function wpExit(){wpMode=false;$("wpbar").classList.remove("on");$("wphint").cla
 function wpGo(d){meta.wp=(meta.wp+d+WP.length)%WP.length;saveMeta();wpApply(true);wpArmIdle()}
 $("fscreen").addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;wpSX=e.clientX;clearTimeout(wpHold);wpHold=setTimeout(wpEnter,5000)});
 $("fscreen").addEventListener("pointermove",function(e){if(wpSX!==null&&Math.abs(e.clientX-wpSX)>24)clearTimeout(wpHold)});
-["pointerup","pointercancel"].forEach(function(n){$("fscreen").addEventListener(n,function(e){clearTimeout(wpHold);
- if(wpMode&&wpSX!==null&&typeof e.clientX==="number"){var dx=e.clientX-wpSX;if(Math.abs(dx)>44)wpGo(dx<0?1:-1)}wpSX=null})});
+["pointerup","pointercancel"].forEach(function(n){$("fscreen").addEventListener(n,function(){clearTimeout(wpHold);wpSX=null})});
+$("wpprev").onclick=function(){wpGo(-1)};
+$("wpnext").onclick=function(){wpGo(1)};
 $("wpdone").onclick=wpExit;
 $("twcat").innerHTML=catOptions("study");
 wpApply(false);
