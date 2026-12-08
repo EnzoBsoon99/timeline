@@ -23,8 +23,31 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--text);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent;background:radial-gradient(560px 420px at 95% -8%,var(--g1),transparent 70%),radial-gradient(520px 400px at -15% 38%,var(--g2),transparent 70%),radial-gradient(480px 380px at 90% 85%,var(--g3),transparent 70%),var(--bg);background-attachment:fixed}
 .c-study{--c:#8b7bff}.c-work{--c:#3aa9f0}.c-fit{--c:#2fc98a}.c-break{--c:#f2a63a}.c-me{--c:#f0709c}
-.app{max-width:480px;margin:0 auto;padding:0 16px 130px}
-header{padding:22px 4px 8px}
+.app{max-width:480px;margin:0 auto;padding:0 16px 130px;touch-action:pan-y}
+@media(min-width:700px){.app{max-width:680px}.clock{font-size:84px}}
+@media(min-width:1100px){.app{max-width:880px}.clock{font-size:98px}.sheet,.menu{max-width:540px}.tcard{max-width:540px}}
+header{position:relative;overflow:hidden;border-radius:26px;padding:22px 16px 16px;margin:12px -4px 0;background:linear-gradient(180deg,#0b1230,#16224d)}
+header .sky{position:absolute;inset:0;pointer-events:none}
+header .orb{position:absolute;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);transition:left 1s linear,top 1s linear}
+header .orb.sun{background:radial-gradient(circle,#fff7d6,#ffd76e 55%,#ff9d3c);box-shadow:0 0 34px 12px rgba(255,183,60,.5)}
+header .orb.moon{background:#f4f1de;box-shadow:inset -11px 5px 0 0 rgba(150,160,190,.55),0 0 26px rgba(244,241,222,.45)}
+header .stars{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+header .stars i{position:absolute;background:#fff;border-radius:50%;animation:tw 2.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+header.ph-night{background:linear-gradient(180deg,#04060f,#0b1230 55%,#18264f)}
+header.ph-dawn{background:linear-gradient(180deg,#1c2f5e,#6d4470 48%,#e2703a 80%,#f7b733)}
+header.ph-day{background:linear-gradient(180deg,#2f7fd0,#6db9ec 55%,#a8dcff)}
+header.ph-eve{background:linear-gradient(180deg,#2b2350,#8e3b63 48%,#e2603c 78%,#f79d4f)}
+header.ph-night .stars{opacity:1}
+header.ph-dawn .stars{opacity:.25}
+header.ph-eve .stars{opacity:.18}
+header .top,header .clock,header .sum,header .track{position:relative;z-index:1}
+header .date{color:rgba(255,255,255,.85)}
+header .sum{color:rgba(255,255,255,.82)}
+header .pill{background:rgba(10,14,30,.30);color:#fff;border-color:rgba(255,255,255,.28)}
+header .clock{background:linear-gradient(120deg,#fff,#ffe9c9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
+header .clock small{-webkit-text-fill-color:rgba(255,255,255,.75);color:rgba(255,255,255,.75)}
+header .track{background:rgba(255,255,255,.22)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .date{color:var(--muted);font-size:14px;font-weight:500}
 .btns{display:flex;gap:8px}
@@ -122,24 +145,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .tb{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform-origin:left}
 .toast.run .tb{animation:tb 5s linear forwards}
 @keyframes tb{to{transform:scaleX(0)}}
-.nowl .nowbtn{position:absolute;left:61px;top:0;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:transparent;border:0;cursor:pointer;pointer-events:auto;z-index:4;-webkit-tap-highlight-color:transparent}
-.nowl .nowbtn::before,.nowl .nowbtn::after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid var(--now);opacity:0;animation:rip 2.4s ease-out infinite}
-.nowl .nowbtn::after{animation-delay:1.2s}
 @keyframes rip{0%{transform:scale(.3);opacity:.8}100%{transform:scale(1.25);opacity:0}}
 .utilbar{display:flex;gap:2px;overflow-x:auto;padding:0 8px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .utilbar::-webkit-scrollbar{display:none}
 .utilbar button{flex:0 0 auto;background:var(--surface);border:1px solid var(--gb);color:var(--muted);font:inherit;font-size:13px;padding:9px 13px;cursor:pointer;border-radius:12px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.16)}
 .utilbar button.on{color:var(--text);border-color:var(--accent);background:var(--surface2)}
-#buddybar{position:fixed;top:0;left:0;right:0;height:5px;z-index:90;display:none;background:rgba(255,64,64,.30);box-shadow:0 0 8px rgba(255,64,64,.22)}
-#buddybar.show{display:block}
-#buddybar.both{background:#22ff7a;box-shadow:0 0 14px #22ff7a,0 0 36px rgba(34,255,122,.55)}
-#buddybar.online{background:rgba(255,176,32,.55);box-shadow:0 0 10px rgba(255,176,32,.35)}
 .blk.ghost{background:transparent;border:1.5px dashed color-mix(in srgb,var(--muted) 55%,transparent);color:var(--muted);opacity:.55;box-shadow:none;pointer-events:none}
 .blk.ghost b{font-size:11px;font-weight:600}
 .blk.shrink{border:1.5px dashed #e8a13a}
 .blk.missed{opacity:.55}
 .blk.kasam{border:1.5px solid #f2b26b;box-shadow:0 0 0 1px rgba(242,178,107,.6),0 8px 22px rgba(0,0,0,.25)}
 .tcard select{width:100%;background:var(--surface2);border:1px solid var(--gb);border-radius:12px;color:var(--text);font:inherit;padding:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .prow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--gb)}
 .prow .pmid{flex:1;min-width:0}
 .prow .pmid b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -181,12 +198,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .fbtn{border:1px solid rgba(255,255,255,.4);background:rgba(10,12,22,.35);color:#fff;font:inherit;font-weight:700;padding:13px 28px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .fbtn.solid{background:#f2b26b;border-color:#f2b26b;color:#241300}
 .ffull{background:none;border:0;color:rgba(255,255,255,.85);font:inherit;font-size:14px;cursor:pointer;padding:10px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fbg{transition:opacity .3s}
+.wpbar{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);display:flex;align-items:center;gap:12px;background:rgba(8,10,20,.55);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 14px;color:#fff;font-size:13.5px;opacity:0;pointer-events:none;transition:.3s;z-index:4;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
+.wpbar.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.wpdots{display:flex;gap:6px}
+.wpdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
+.wpdots i.on{background:#fff}
+#wpdone{background:#fff;color:#111;border:0;border-radius:999px;font:inherit;font-weight:700;padding:6px 14px;cursor:pointer}
+.wphint{position:absolute;top:calc(66px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);color:#fff;background:rgba(8,10,20,.5);padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:4;white-space:nowrap}
+.wphint.on{opacity:1}
+.tcard select{width:100%;background:var(--surface2);border:1px solid var(--gb);border-radius:12px;color:var(--text);font:inherit;padding:12px}
 </style>
 </head>
 <body>
 <main class="app">
   <header>
+    <div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><div class="orb sun" id="orb"></div></div>
     <div class="top">
       <div class="date" id="date"></div>
       <div class="btns">
@@ -205,7 +232,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
    <button type="button" id="ghostbtn">👻 Ghost</button>
    <button type="button" id="parkbtn">🅿️ Parking</button>
    <button type="button" id="freebtn">⏱ Free session</button>
-   <button type="button" id="buddybtn">🤝 Buddy</button>
    <button type="button" id="bankbtn">🏦 Bank · 0 min</button>
    <button type="button" id="restbtn">🆘 Rest day</button>
    <button type="button" id="monbtn">🌧 Monsoon</button>
@@ -257,9 +283,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div class="tsub" id="ttask"></div>
   <div class="chips" id="tchips"></div>
   <div class="lb">Mode</div>
-  <div class="chips" id="tmode"><button type="button" class="chip mchip on" data-m="single">Single session</button><button type="button" class="chip mchip" data-m="pomo">🔁 Pomodoro cycles</button></div>
+  <div class="chips" id="tmode"><button type="button" class="chip mchip on" data-m="single">Single session</button><button type="button" class="chip mchip" data-m="pomo">🔁 Pomodoro cycles</button><button type="button" class="chip mchip" data-m="watch">⏱ Stopwatch</button></div>
   <div class="tsub" id="tmodehint" style="display:none">After each focus session: a 5 min break, then the next round — until you stop it.</div>
-  <label for="tmin">Or your own minutes</label>
+  <div id="twatch" style="display:none">
+   <label for="twname">Session name</label>
+   <input id="twname" maxlength="60" placeholder="e.g. Revision" autocomplete="off">
+   <label for="twcat">Type</label>
+   <select id="twcat"></select>
+   <div class="tsub" style="margin-top:10px">Counts up like a stopwatch. Finish &amp; save puts the session on your timeline.</div>
+  </div>
+  <label for="tmin" id="tminlb">Or your own minutes</label>
   <input id="tmin" type="number" min="1" max="480" step="1" inputmode="numeric" placeholder="e.g. 40">
   <div class="err" id="terr"></div>
   <div class="row">
@@ -269,7 +302,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
  </div>
 </div>
 <div class="fscreen" id="fscreen" role="dialog" aria-modal="true" aria-label="Focus session">
- <img class="fbg" src="focus-bg.jpg" alt="" onerror="this.style.display='none'">
+ <img class="fbg" id="fbg" src="focus-bg.jpg" alt="" onerror="this.style.display='none'">
  <div class="fshade"></div>
  <button class="fx" id="fx" type="button" aria-label="Close timer">✕</button>
  <div class="fmid">
@@ -284,6 +317,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
    <button class="fbtn solid" id="fdone" type="button">Done</button>
   </div>
   <button class="ffull" id="ffull" type="button">⛶ Full screen</button>
+ </div>
+ <div class="wphint" id="wphint">Swipe left or right to change wallpaper</div>
+ <div class="wpbar" id="wpbar"><span id="wpname">Cabin</span><div class="wpdots" id="wpdots"></div><button type="button" id="wpdone">Done</button></div>
+</div>
+<div class="fscreen" id="soon" role="dialog" aria-modal="true" aria-label="Coming soon">
+ <button class="fx" id="soonx" type="button" aria-label="Close">✕</button>
+ <div class="fmid">
+  <div class="ftitle" style="font-size:42px">Coming soon</div>
+  <div style="color:rgba(255,255,255,.75);font-size:15px;text-align:center">Something new is on its way.</div>
  </div>
 </div>
 <div class="tsheet" id="psheet" role="dialog" aria-modal="true" aria-label="Parking list">
@@ -328,27 +370,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div class="row">
    <button class="btn ghost" id="uclose" type="button">Cancel</button>
    <button class="btn" id="ustart" type="button">Start</button>
-  </div>
- </div>
-</div>
-<div id="buddybar" aria-hidden="true"></div>
-<div class="tsheet" id="buddysheet" role="dialog" aria-modal="true" aria-label="Study buddy">
- <div class="tcard">
-  <div class="tt">🤝 Study buddy</div>
-  <div class="tsub" id="buddystat">Not set up yet.</div>
-  <label for="bname">Your name</label>
-  <input id="bname" maxlength="24" placeholder="e.g. Rahul" autocomplete="off">
-  <label for="broom">Room code — the same one your friend enters</label>
-  <input id="broom" maxlength="40" placeholder="e.g. study-room-42" autocomplete="off" autocapitalize="off">
-  <label for="burl">Supabase project URL</label>
-  <input id="burl" placeholder="https://xxxxx.supabase.co" autocomplete="off" autocapitalize="off">
-  <label for="bkey">Supabase anon key</label>
-  <input id="bkey" placeholder="eyJ…" autocomplete="off" autocapitalize="off">
-  <div class="tsub">Send your friend the same URL, anon key and room code — they enter them in their own app. Only the anon key: never the service_role key.</div>
-  <div class="err" id="buderr"></div>
-  <div class="row">
-   <button class="btn ghost" id="budclose" type="button">Close</button>
-   <button class="btn" id="budsave" type="button">Save &amp; connect</button>
   </div>
  </div>
 </div>
@@ -432,7 +453,7 @@ function render(){
   var h=extra?Math.min(Math.max(22,(de-ds)*PPM-3),(x.e-ds)*PPM+9):Math.max(38,(x.e-x.s)*PPM-3),w=100/x.n;
   html+='<button class="blk c-'+t.cat+(t.done?" done":"")+(cur&&cur.id===t.id?" cur":"")+(h<56?" sm":"")+extra+'" data-id="'+t.id+'" style="top:'+(ds-S)*PPM+'px;height:'+h+'px;left:calc('+(x.l*w)+'% + '+(x.l?3:0)+'px);width:calc('+w+'% - '+(x.n>1?3:0)+'px)"><b>'+CATS[t.cat][0]+" "+esc(t.title)+(t.recur?" 🔁":"")+(meta.kasam[sel]===t.id?" 🔒":"")+'</b><span>'+(t.note?esc(t.note):f12(x.s)+' – '+f12(x.e)+' · '+dur(t.dur))+'</span></button>'});
  html+='</div>';
- if(isT&&nm>=S&&nm<=E)html+='<div class="nowl" id="nowl" style="top:'+(nm-S)*PPM+'px"><span>'+f12(Math.floor(nm))+'</span><button class="nowbtn" id="nowbtn" type="button" aria-label="Start focus timer"></button></div>';
+ if(isT&&nm>=S&&nm<=E)html+='<div class="nowl" id="nowl" style="top:'+(nm-S)*PPM+'px"><span>'+f12(Math.floor(nm))+'</span></div>';
  html+='</div>';
  if(!list.length)html+='<p class="empty">Tap Add task to place something on the line.</p>';
  $("tl").innerHTML=html;
@@ -559,14 +580,17 @@ function syncTchips(){var v=parseInt($("tmin").value,10);[].forEach.call($("tchi
 $("tchips").onclick=function(e){var c=e.target.closest(".tchip");if(c){tsel=+c.dataset.m;$("tmin").value="";syncTchips();$("terr").textContent=""}};
 $("tmin").addEventListener("input",syncTchips);
 var tmode="single";
-$("tmode").onclick=function(e){var c=e.target.closest(".mchip");if(!c)return;tmode=c.dataset.m;[].forEach.call($("tmode").children,function(x){x.classList.toggle("on",x===c)});$("tmodehint").style.display=tmode==="pomo"?"":"none"};
+$("tmode").onclick=function(e){var c=e.target.closest(".mchip");if(!c)return;tmode=c.dataset.m;[].forEach.call($("tmode").children,function(x){x.classList.toggle("on",x===c)});
+ var w=tmode==="watch";$("tmodehint").style.display=tmode==="pomo"?"":"none";
+ $("twatch").style.display=w?"":"none";$("tchips").style.display=w?"none":"";$("tmin").style.display=w?"none":"";$("tminlb").style.display=w?"none":"";
+ $("tstart").textContent=w?"Start stopwatch":"Start focus"};
 function currentOcc(){var td=ymd(new Date()),nm=nowMin(),best=null;tasks.forEach(function(t){if(occursOn(t,td)){var s=tm(t.start),e=s+t.dur;if(nm>=s&&nm<e)best={title:t.title,remain:Math.max(1,Math.ceil(e-nm))}}});return best}
 function openTimer(){var c=currentOcc();tsel=c?c.remain:25;$("tmin").value="";$("terr").textContent="";$("ttask").textContent=c?("Current task: "+c.title+" — "+c.remain+" min left"):"";syncTchips();$("tsheet").classList.add("open")}
 function closeTimer(){$("tsheet").classList.remove("open")}
-document.addEventListener("click",function(e){if(e.target&&e.target.id==="nowbtn")openTimer()});
 $("tcancel").onclick=closeTimer;
 $("tsheet").addEventListener("click",function(e){if(e.target===$("tsheet"))closeTimer()});
-$("tstart").onclick=function(){var v=parseInt($("tmin").value,10),m=v||tsel;if(!m||m<1||m>480){$("terr").textContent="Enter 1 to 480 minutes.";return}var c=currentOcc();closeTimer();startFocus(m,c?c.title:"Focus",tmode==="pomo")};
+$("tstart").onclick=function(){if(tmode==="watch"){var nm=$("twname").value.trim()||"Stopwatch";closeTimer();startUp(nm,$("twcat").value);return}
+ var v=parseInt($("tmin").value,10),m=v||tsel;if(!m||m<1||m>480){$("terr").textContent="Enter 1 to 480 minutes.";return}var c=currentOcc();closeTimer();startFocus(m,c?c.title:"Focus",tmode==="pomo")};
 function fmtT(s){s=Math.max(0,s);var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
 function startFocus(mins,title,pomo){fT={mode:"down",total:mins*60,remain:mins*60,endAt:Date.now()+mins*60000,run:true,iv:null,pomo:!!pomo,phase:"focus",round:1,mins:mins,base:title};
  $("fprog").style.stroke="#f2b26b";$("ftitle").textContent=title;$("fpause").textContent="Pause";$("fpause").style.display="";$("fdone").textContent="Done";
@@ -600,7 +624,7 @@ function startRain(){try{var AC=window.AudioContext||window.webkitAudioContext;i
  rainCtx.resume();rainGain.gain.cancelScheduledValues(rainCtx.currentTime);rainGain.gain.linearRampToValueAtTime(.5,rainCtx.currentTime+1.2);rainOn=true}catch(e){}}
 function stopRain(){if(rainCtx&&rainGain)try{rainGain.gain.cancelScheduledValues(rainCtx.currentTime);rainGain.gain.linearRampToValueAtTime(0,rainCtx.currentTime+.5)}catch(e){}rainOn=false;var b=$("frain");if(b){b.classList.remove("on");b.textContent="🌧 Rain"}}
 $("frain").onclick=function(){if(rainOn){stopRain()}else{startRain();if(rainOn){$("frain").classList.add("on");$("frain").textContent="🌧 Rain on"}}};
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("fscreen").classList.contains("open"))closeFocus();else if($("tsheet").classList.contains("open"))closeTimer()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("soon").classList.contains("open"))$("soon").classList.remove("open");else if($("fscreen").classList.contains("open"))closeFocus();else if($("tsheet").classList.contains("open"))closeTimer()}});
 /* ====== user's chosen features: ghost, parking, free session, kasam, bank, rest day, monsoon, shrink ====== */
 function syncUtil(){$("bankbtn").textContent="🏦 Bank · "+meta.bank+" min";$("ghostbtn").classList.toggle("on",!!meta.ghost);$("monbtn").classList.toggle("on",!!meta.monsoon);
  var rb=$("restbtn");if(!rb.dataset.arm)rb.textContent=meta.rest[sel]?"🌴 Rest day ON":"🆘 Rest day"}
@@ -610,7 +634,7 @@ function findGap(dateStr,durM){var occ=tasks.filter(function(t){return occursOn(
  return 1440-cur>=durM?cur:-1}
 function shOpen(id){$(id).classList.add("open")}
 function shClose(id){$(id).classList.remove("open")}
-["psheet","bsheet","usheet","buddysheet"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))shClose(id)})});
+["psheet","bsheet","usheet"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))shClose(id)})});
 /* ghost day */
 $("ghostbtn").onclick=function(){meta.ghost=!meta.ghost;saveMeta();syncUtil();render();toast(meta.ghost?"👻 Ghost on — last week's same day now shows behind today":"Ghost off",false)};
 /* rest day */
@@ -698,47 +722,42 @@ function setMonsoon(on){meta.monsoon=on;saveMeta();syncUtil();var cv=$("rainfx")
 $("monbtn").onclick=function(){setMonsoon(!meta.monsoon);toast(meta.monsoon?"🌧 Monsoon on":"Monsoon off",false)};
 if(meta.monsoon){$("rainfx").classList.add("on");startFx();
  document.addEventListener("pointerdown",function h(){document.removeEventListener("pointerdown",h);if(meta.monsoon)startMonsoonAudio()})}
-/* study buddy presence — Supabase Realtime public channel (anon key) */
-if(!meta.buddy)meta.buddy={url:"",key:"",room:"",name:"",id:""};
-if(!meta.buddy.id){meta.buddy.id="u"+Math.random().toString(36).slice(2,10);saveMeta()}
-var bWS=null,bRef=0,bHB=null,bState={},bSent=null,bConn=false;
-function bStudying(){return !!(fT&&fT.run)}
-function bConfigured(){var b=meta.buddy;return !!(b.url&&b.key&&b.room)}
-function bTopic(){return "realtime:buddy-"+meta.buddy.room}
-function bSend(o){if(bWS&&bWS.readyState===1){o.ref=String(++bRef);try{bWS.send(JSON.stringify(o))}catch(e){}}}
-function bTrack(){bSent=bStudying();bSend({topic:bTopic(),event:"presence",payload:{type:"track",event:"",payload:{name:meta.buddy.name||"Buddy",studying:bSent,ts:Date.now()}}})}
-function bBuddy(){var me=meta.buddy.id,on=false,st=false;
- Object.keys(bState).forEach(function(k){if(k===me)return;var ms=(bState[k]&&bState[k].metas)||[];if(ms.length){on=true;for(var i=0;i<ms.length;i++)if(ms[i].studying)st=true}});
- return{on:on,studying:st}}
-function bBar(){var bar=$("buddybar");if(!bConfigured()){bar.className="";bar.removeAttribute("title");return}
- var bb=bBuddy(),both=bb.studying&&bStudying();
- bar.className="show"+(both?" both":(bb.on?" online":""));
- bar.title=both?"You and your buddy are studying together":(bb.on?"Buddy is online":"Buddy is away")}
-function bStat(){var el=$("buddystat");if(!el)return;
- if(!bConfigured()){el.textContent="Not set up yet — fill every field, then tap Save & connect.";return}
- var bb=bBuddy();
- el.textContent=!bConn?"Connecting…":(bb.studying?"🟢 Buddy is studying right now.":(bb.on?"🟡 Buddy is online, not studying.":"🔴 Buddy is away."))}
-function bConnect(){if(!bConfigured()){bBar();return}
- if(bWS){var old=bWS;bWS=null;try{old.close()}catch(e){}}
- bState={};bConn=false;bSent=null;
- var base=meta.buddy.url.replace(/\/+$/,"").replace(/^http/,"ws");
- var ws;try{ws=new WebSocket(base+"/realtime/v1/websocket?apikey="+encodeURIComponent(meta.buddy.key)+"&vsn=1.0.0")}catch(e){return}
- bWS=ws;
- ws.onopen=function(){bSend({topic:bTopic(),event:"phx_join",payload:{config:{broadcast:{ack:false,self:false},presence:{key:meta.buddy.id},private:false}}})};
- ws.onmessage=function(ev){var m;try{m=JSON.parse(ev.data)}catch(e){return}
-  if(m.topic===bTopic()&&m.event==="phx_reply"&&m.payload&&m.payload.status==="ok"){bConn=true;bTrack();clearInterval(bHB);bHB=setInterval(function(){bSend({topic:"phoenix",event:"heartbeat",payload:{}})},25000)}
-  else if(m.event==="presence_state"){bState=m.payload||{}}
-  else if(m.event==="presence_diff"){var d=m.payload||{},j=d.joins||{},l=d.leaves||{};Object.keys(j).forEach(function(k){bState[k]=j[k]});Object.keys(l).forEach(function(k){delete bState[k]})}
-  bBar();bStat()};
- ws.onclose=function(){if(bWS!==ws)return;bConn=false;clearInterval(bHB);bBar();bStat();setTimeout(function(){if(bWS===ws)bConnect()},5000)};
- ws.onerror=function(){try{ws.close()}catch(e){}}}
-setInterval(function(){if(bConfigured()&&bConn&&bSent!==bStudying())bTrack();bBar()},2000);
-$("buddybtn").onclick=function(){var b=meta.buddy;$("bname").value=b.name||"";$("broom").value=b.room||"";$("burl").value=b.url||"";$("bkey").value=b.key||"";$("buderr").textContent="";bStat();shOpen("buddysheet")};
-$("budclose").onclick=function(){shClose("buddysheet")};
-$("budsave").onclick=function(){var b=meta.buddy;b.name=$("bname").value.trim();b.room=$("broom").value.trim().replace(/\s+/g,"-");b.url=$("burl").value.trim();b.key=$("bkey").value.trim();
- if(!bConfigured()){$("buderr").textContent="Room code, project URL and anon key — all three are needed.";return}
- saveMeta();shClose("buddysheet");bConnect();toast("Buddy: connecting…",false)};
-bConnect();bBar();
+/* living sky header */
+(function(){var st=$("stars"),h="";for(var i=0;i<46;i++){var s=(Math.random()*1.6+0.7).toFixed(1);h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+(Math.random()*2.8).toFixed(1)+'s"></i>'}st.innerHTML=h})();
+function skyRender(){var d=new Date(),mins=d.getHours()*60+d.getMinutes(),hdr=document.querySelector("header"),orb=$("orb"),ph,pr,cfg;
+ if(mins>=300&&mins<540){ph="dawn";pr=(mins-300)/240}
+ else if(mins>=540&&mins<960){ph="day";pr=(mins-540)/420}
+ else if(mins>=960&&mins<1260){ph="eve";pr=(mins-960)/300}
+ else{ph="night";pr=mins>=1260?(mins-1260)/480:(mins+180)/480}
+ hdr.className="ph-"+ph;orb.className="orb "+(ph==="night"?"moon":"sun");
+ cfg={dawn:[82,34],day:[58,40],eve:[84,30],night:[62,34]}[ph];
+ orb.style.left=(8+pr*84)+"%";orb.style.top=(cfg[0]-Math.sin(pr*Math.PI)*cfg[1])+"%"}
+skyRender();setInterval(skyRender,60000);
+/* main-screen swipes — right: focus timer, left: coming soon */
+function overlayOpen(){return $("fscreen").classList.contains("open")||$("soon").classList.contains("open")||!!document.querySelector(".tsheet.open,.sheet.open,.menu.open")}
+var swX=null,swY=null,swT=0;
+document.addEventListener("pointerdown",function(e){swX=null;if(overlayOpen())return;if(e.target.closest(".days,.utilbar,button,input,select,textarea,a,label"))return;swX=e.clientX;swY=e.clientY;swT=Date.now()});
+document.addEventListener("pointerup",function(e){if(swX===null)return;var dx=e.clientX-swX,dy=e.clientY-swY;swX=null;if(Date.now()-swT>700||overlayOpen())return;
+ if(Math.abs(dx)>72&&Math.abs(dx)>Math.abs(dy)*1.7){if(dx>0)openTimer();else $("soon").classList.add("open")}});
+$("soonx").onclick=function(){$("soon").classList.remove("open")};
+/* focus wallpapers — hold 5 s on the focus screen, then swipe */
+var WP=["focus-bg.jpg","wp1.jpg","wp2.jpg","wp3.jpg","wp4.jpg","wp5.jpg","wp6.jpg","wp7.jpg","wp8.jpg"],
+WPN=["Cabin","Sunset Cabin","Forest Desk","Calm Night","Peak Aura","Ocean Desk","Rain Room","Forest Light","Adiyogi"];
+if(typeof meta.wp!=="number"||meta.wp<0||meta.wp>=WP.length)meta.wp=0;
+function wpApply(fade){var im=$("fbg");im.style.display="";if(fade){im.style.opacity="0";setTimeout(function(){im.src=WP[meta.wp];im.style.opacity="1"},190)}else im.src=WP[meta.wp];
+ $("wpname").textContent=WPN[meta.wp];$("wpdots").innerHTML=WP.map(function(_,i){return '<i class="'+(i===meta.wp?"on":"")+'"></i>'}).join("")}
+var wpHold=null,wpMode=false,wpIdle=null,wpSX=null;
+function wpArmIdle(){clearTimeout(wpIdle);wpIdle=setTimeout(wpExit,6000)}
+function wpEnter(){wpMode=true;$("wpbar").classList.add("on");$("wphint").classList.add("on");if(navigator.vibrate)navigator.vibrate(30);wpArmIdle()}
+function wpExit(){wpMode=false;$("wpbar").classList.remove("on");$("wphint").classList.remove("on");clearTimeout(wpIdle)}
+function wpGo(d){meta.wp=(meta.wp+d+WP.length)%WP.length;saveMeta();wpApply(true);wpArmIdle()}
+$("fscreen").addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;wpSX=e.clientX;clearTimeout(wpHold);wpHold=setTimeout(wpEnter,5000)});
+$("fscreen").addEventListener("pointermove",function(e){if(wpSX!==null&&Math.abs(e.clientX-wpSX)>24)clearTimeout(wpHold)});
+["pointerup","pointercancel"].forEach(function(n){$("fscreen").addEventListener(n,function(e){clearTimeout(wpHold);
+ if(wpMode&&wpSX!==null&&typeof e.clientX==="number"){var dx=e.clientX-wpSX;if(Math.abs(dx)>44)wpGo(dx<0?1:-1)}wpSX=null})});
+$("wpdone").onclick=wpExit;
+$("twcat").innerHTML=catOptions("study");
+wpApply(false);
 syncUtil();
 function tick(){var t=ymd(new Date());if(t!==today){var was=sel===today;today=t;$("dt").min=today;$("pick").min=today;if(was)sel=today;renderStrip(false)}if(!pressing&&menuId===null)render()}
 renderStrip(false);render();setInterval(tick,15000);
