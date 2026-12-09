@@ -210,6 +210,56 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 #sbsql{width:100%;min-height:110px;background:var(--surface2);color:var(--text);border:1px solid var(--gb);border-radius:12px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace}
 .steps{font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0}
 .steps b{color:var(--text)}
+.trk{position:relative;height:100%;overflow-y:auto;padding:74px 18px 34px;color:#fff;max-width:560px;margin:0 auto}
+.trktitle{font-size:26px;font-weight:800;margin-bottom:16px}
+.trkgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trkbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 14px;color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px;font:inherit}
+.trkbox span{font-size:28px}
+.trkbox b{font-size:16.5px}
+.trkbox small{color:rgba(255,255,255,.6);font-size:12.5px}
+.trkback{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:14px}
+.subj{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-bottom:12px}
+.subj h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between}
+.subj h3 i{font-style:normal;color:#8fd0ff}
+.sbar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0 10px}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#57d9a3,#3aa9f0)}
+.chap{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14.5px}
+.chap input{width:19px;height:19px;accent-color:#57d9a3;flex:none}
+.chap.done span{color:rgba(255,255,255,.45);text-decoration:line-through}
+.chap .cx{margin-left:auto;background:none;border:0;color:rgba(255,255,255,.4);font-size:15px;cursor:pointer}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 12px;color:#fff;font:inherit;font-size:14px}
+.addrow button{background:#fff;color:#111;border:0;border-radius:12px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0;align-items:end;min-height:150px}
+.pcol{text-align:center;font-size:11px;color:rgba(255,255,255,.6);align-self:end}
+.pcol .bar{width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#7a5cf0,#3aa9f0);margin:0 auto 5px;min-height:3px}
+.pstat{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.pchip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:10px 12px;flex:1;min-width:100px}
+.pchip b{display:block;font-size:19px}
+.pchip small{color:rgba(255,255,255,.6)}
+.hrow{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.hrow input{width:110px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;color:#fff;font:inherit}
+.hrow button{background:#fff;color:#111;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.wlist{font-size:13.5px;color:rgba(255,255,255,.75);line-height:1.9}
+.gymweek{display:flex;gap:6px;margin:8px 0}
+.gymday{flex:1;text-align:center;padding:8px 0;border-radius:10px;background:rgba(255,255,255,.07);font-size:12px;color:rgba(255,255,255,.6)}
+.gymday.on{background:rgba(87,217,163,.25);color:#a9f0cd;border:1px solid rgba(87,217,163,.4)}
+.bigw{font-size:40px;font-weight:800}
+.pbars{display:flex;gap:3px;align-items:flex-end;justify-content:center;height:110px}
+.pbars i{display:block;width:12px;border-radius:4px 4px 2px 2px;min-height:3px}
+.pbars i.me{background:linear-gradient(180deg,#7a5cf0,#3aa9f0)}
+.pbars i.fr{background:linear-gradient(180deg,#57d9a3,#2f9e6e)}
+.segrow{display:flex;gap:8px;margin-bottom:14px}
+.segbtn{flex:1;padding:11px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.segbtn.on{background:#fff;color:#111}
+.jcat{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8fd0ff;margin:14px 0 2px}
+.jrow{padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+.jname{font-size:14.5px;margin-bottom:6px;display:flex;align-items:flex-start;gap:8px}
+.jname .cx{margin-left:auto;background:none;border:0;color:rgba(255,255,255,.4);font-size:15px;cursor:pointer;flex:none}
+.jname.done span{color:rgba(255,255,255,.45);text-decoration:line-through}
+.jboxes{display:flex;gap:6px}
+.jboxes label{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:rgba(255,255,255,.55);flex:1}
+.jboxes input{width:19px;height:19px;accent-color:#57d9a3}
 .fscreen.open{display:block}
 .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,12,.5),rgba(5,6,12,.22) 42%,rgba(5,6,12,.6))}
@@ -269,7 +319,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
    <button type="button" id="peoplebtn">👥 People</button>
    <button type="button" id="aibtn">✨ Ask AI</button>
   </div>
-  <div class="quick"><input id="qin" maxlength="90" placeholder="Quick add: Physics kal 7pm 2 ghante…" autocomplete="off"><button type="button" id="qadd">Add</button></div>
+  <div class="quick"><input id="qin" maxlength="90" placeholder="Quick add: Physics tomorrow 7pm 2 hours…" autocomplete="off"><button type="button" id="qadd">Add</button></div>
   <input type="file" id="rsfile" accept="application/json,.json" style="display:none">
   <section class="tl" id="tl" aria-label="Timeline for the selected day"></section>
   <p class="hint" id="hint"></p>
@@ -364,11 +414,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
  <div class="wphint" id="wphint">Tap the arrows to change the wallpaper</div>
  <div class="wpbar" id="wpbar"><button type="button" class="wpnav" id="wpprev" aria-label="Previous wallpaper">‹</button><span id="wpname">Cabin</span><div class="wpdots" id="wpdots"></div><button type="button" class="wpnav" id="wpnext" aria-label="Next wallpaper">›</button><button type="button" id="wpdone">Done</button></div>
 </div>
-<div class="fscreen" id="soon" role="dialog" aria-modal="true" aria-label="Coming soon">
+<div class="fscreen" id="soon" role="dialog" aria-modal="true" aria-label="Tracker">
  <button class="fx" id="soonx" type="button" aria-label="Close">✕</button>
- <div class="fmid">
-  <div class="ftitle" style="font-size:42px">Coming soon</div>
-  <div style="color:rgba(255,255,255,.75);font-size:15px;text-align:center">Something new is on its way.</div>
+ <div class="trk">
+  <div class="trktitle">📈 Tracker</div>
+  <div id="trkHub">
+   <div class="trkgrid">
+    <button type="button" class="trkbox" data-v="syl"><span>📚</span><b>Syllabus tracker</b><small id="trksylsub">Chapter by chapter</small></button>
+    <button type="button" class="trkbox" data-v="prog"><span>📊</span><b>Study progress</b><small id="trkprogsub">This week</small></button>
+    <button type="button" class="trkbox" data-v="health"><span>❤️</span><b>Health</b><small id="trkhealthsub">61 kg → 70 kg</small></button>
+    <button type="button" class="trkbox"><span>✨</span><b>Coming soon</b><small>Something new</small></button>
+   </div>
+  </div>
+  <div id="trkSyl" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div class="segrow"><button type="button" class="segbtn" id="sylJee">JEE</button><button type="button" class="segbtn" id="sylMine">Mine</button></div><div id="syllist"></div></div>
+  <div id="trkProg" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div id="progview"></div></div>
+  <div id="trkHealth" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div id="healthview"></div></div>
  </div>
 </div>
 <div class="tsheet" id="psheet" role="dialog" aria-modal="true" aria-label="Parking list">
@@ -377,7 +437,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div class="tsub">Small tasks that can drop into any free gap.</div>
   <div id="parklist"></div>
   <label for="pti">New parked task</label>
-  <input id="pti" maxlength="60" placeholder="e.g. Notes revise karna" autocomplete="off">
+  <input id="pti" maxlength="60" placeholder="e.g. Revise notes" autocomplete="off">
   <label for="pcat">Type</label>
   <select id="pcat"></select>
   <label for="pdu">Minutes</label>
@@ -415,7 +475,11 @@ alter table public.profiles enable row level security;
 alter table public.user_data enable row level security;
 create policy "usernames readable" on public.profiles for select using (true);
 create policy "own profile insert" on public.profiles for insert with check (auth.uid() = user_id);
-create policy "own data all" on public.user_data for all using (auth.uid() = user_id) with check (auth.uid() = user_id);</textarea>
+create policy "own data all" on public.user_data for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create table if not exists public.study_stats (user_id uuid not null, username text not null, date date not null, study_minutes int not null default 0, primary key (user_id, date));
+alter table public.study_stats enable row level security;
+create policy "stats readable" on public.study_stats for select using (true);
+create policy "own stats write" on public.study_stats for all using (auth.uid() = user_id) with check (auth.uid() = user_id);</textarea>
    <label for="sburl">Project URL</label>
    <input id="sburl" placeholder="https://xxxx.supabase.co" autocomplete="off">
    <label for="sbkey">anon public key</label>
@@ -467,7 +531,7 @@ create policy "own data all" on public.user_data for all using (auth.uid() = use
    </div>
   </div>
   <div id="aichat" style="display:none">
-   <div class="tsub">Try: "Kal ke liye physics ka plan bana do" · "Aaj kitna padha?" · "25 minute ka timer lagao" <span id="aikeychg" style="text-decoration:underline;cursor:pointer">Change key</span></div>
+   <div class="tsub">Try: "Make a physics plan for tomorrow" · "How much did I study today?" · "Start a 25 minute timer" <span id="aikeychg" style="text-decoration:underline;cursor:pointer">Change key</span></div>
    <div id="aimsgs"></div>
    <div class="airow"><input id="aiin" maxlength="300" placeholder="Ask anything…" autocomplete="off"><button type="button" id="aisend">Send</button></div>
    <div class="row" style="margin-top:10px"><button class="btn ghost" id="aiclose2" type="button">Close</button></div>
@@ -534,6 +598,9 @@ tasks=rd(KEY)||rd("timeline.backup.tasks")||[];
 var MKEY="timeline.meta.v1",meta=rd(MKEY)||rd("timeline.backup.meta")||{bank:0,rest:{},kasam:{},park:[],ghost:false,monsoon:false};
 if(typeof meta.bank!=="number")meta.bank=0;if(!meta.rest)meta.rest={};if(!meta.kasam)meta.kasam={};if(!meta.park)meta.park=[];
 if(!meta.theme)meta.theme="auto";if(typeof meta.alerts!=="number")meta.alerts=0;if(!meta.energy)meta.energy=[];if(!meta.notified)meta.notified={};
+if(!meta.health)meta.health={weights:[],gym:{}};if(!meta.health.weights)meta.health.weights=[];if(!meta.health.gym)meta.health.gym={};
+if(!meta.friends)meta.friends=[];
+if(!meta.sylTab)meta.sylTab="jee";
 function applyTheme(){var t=meta.theme||"auto";if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);var b=$("themebtn");if(b)b.textContent="🎨 Theme · "+t.charAt(0).toUpperCase()+t.slice(1)}
 applyTheme();
 /* carry forward: unfinished one-time tasks from past days roll into today */
@@ -909,7 +976,7 @@ var arrT=null;
 function showArrows(){$("arrL").classList.add("show");$("arrR").classList.add("show");clearTimeout(arrT);arrT=setTimeout(function(){$("arrL").classList.remove("show");$("arrR").classList.remove("show")},3000)}
 document.addEventListener("pointerdown",function(){showArrows()});
 $("arrR").onclick=function(){openTimer()};
-$("arrL").onclick=function(){$("soon").classList.add("open")};
+$("arrL").onclick=function(){$("soon").classList.add("open");trkShow("hub")};
 showArrows();
 $("soonx").onclick=function(){$("soon").classList.remove("open")};
 /* focus wallpapers — hold 5 s on the focus screen, then swipe */
@@ -1013,7 +1080,7 @@ function cleanMeta(){var m={};Object.keys(meta).forEach(function(k){if(k!=="sb"&
 function pushSync(){var s=sbSess();if(!s||!meta.sb)return;var stamp=new Date().toISOString();
  fetch(meta.sb.url+"/rest/v1/user_data",{method:"POST",headers:Object.assign(sbHeaders(),{"Prefer":"resolution=merge-duplicates"}),body:JSON.stringify({user_id:s.uid,tasks:tasks,meta:cleanMeta(),updated_at:stamp})})
  .then(function(r){if(r.ok){localStorage.setItem("timeline.sync",stamp);sbStatus("☁️ Synced · "+new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}))}else sbStatus("Sync failed — will retry on the next change")})
- .catch(function(){sbStatus("Offline — will sync when back online")})}
+ .catch(function(){sbStatus("Offline — will sync when back online")});pushStats()}
 function sbRefresh(){var s=sbSess();if(!s||!s.refresh)return Promise.resolve(false);
  return fetch(meta.sb.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{"apikey":meta.sb.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh})})
  .then(function(r){return r.json()}).then(function(j){if(j.access_token){s.access=j.access_token;if(j.refresh_token)s.refresh=j.refresh_token;sbSetSess(s);return true}return false}).catch(function(){return false})}
@@ -1087,7 +1154,7 @@ function aiExec(name,a){try{
  if(name==="day_summary"){var l2=tasks.filter(function(t){return occursOn(t,a.date)}),dn=l2.filter(function(t){return occDone(t,a.date)}).length,mins=l2.reduce(function(x,t){return x+t.dur},0);return a.date+": "+dn+" of "+l2.length+" tasks done, "+mins+" minutes planned"}
  return "Unknown tool"}catch(e){return "Tool error: "+e.message}}
 function aiRun(){var thinking=aiAddMsg("ai","…");
- var sys="You are Enzo, the assistant inside the user's Timeline planner app. Today is "+today+" ("+pd(today).toLocaleDateString("en-IN",{weekday:"long"})+"). Current time: "+f12(Math.floor(nowMin()))+". Help the user plan their day, add tasks, check progress and start focus timers using the tools. Dates must be YYYY-MM-DD and times 24-hour HH:MM. Reply briefly, in the user's own language style (Hinglish or English — mirror them). Never invent tasks that are not there; use list_tasks when unsure.";
+ var sys="You are Enzo, the assistant inside the user's Timeline planner app. Today is "+today+" ("+pd(today).toLocaleDateString("en-IN",{weekday:"long"})+"). Current time: "+f12(Math.floor(nowMin()))+". Help the user plan their day, add tasks, check progress and start focus timers using the tools. Dates must be YYYY-MM-DD and times 24-hour HH:MM. Reply briefly, in English only. Never invent tasks that are not there; use list_tasks when unsure.";
  var body={systemInstruction:{parts:[{text:sys}]},contents:aiHist,tools:AI_TOOLS};
  fetch("https://generativelanguage.googleapis.com/v1beta/models/"+meta.gemModel+":generateContent?key="+meta.gemKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
  .then(function(r){return r.json()}).then(function(j){
@@ -1106,11 +1173,112 @@ function aiSendBusy(){aiBusyFlag=true;$("aisend").textContent="…";aiRun()}
 $("aisend").onclick=aiSend;
 $("aiin").addEventListener("keydown",function(e){if(e.key==="Enter")aiSend()});
 function renderAI(){var has=!!meta.gemKey;$("aikeyrow").style.display=has?"none":"";$("aichat").style.display=has?"":"none"}
-$("aibtn").onclick=function(){renderAI();shOpen("aisheet");if(meta.gemKey&&!$("aimsgs").children.length)aiAddMsg("ai","Namaste 🙏 Boliye, kya plan banau? Tasks jodna, din ka hisaab, timer — sab ho jayega.")};
+$("aibtn").onclick=function(){renderAI();shOpen("aisheet");if(meta.gemKey&&!$("aimsgs").children.length)aiAddMsg("ai","Hello 🙏 Tell me what to plan — adding tasks, checking your day, starting a timer, all of it.")};
 $("aiclose1").onclick=function(){shClose("aisheet")};$("aiclose2").onclick=function(){shClose("aisheet")};
 $("aisavekey").onclick=function(){var k=$("aikey").value.trim();if(k.length<20){$("aierr").textContent="That key looks too short.";return}meta.gemKey=k;meta.gemModel=null;saveMeta();$("aierr").textContent="";renderAI();toast("Gemini key saved ✔ (only on this device)",false)};
 $("aikeychg").onclick=function(){$("aikeyrow").style.display="";$("aichat").style.display="none";$("aikey").value=meta.gemKey||""};
 if(sbSess()&&meta.sb)setTimeout(function(){pullSync()},900);
+/* ===== Tracker hub (the left-arrow section): syllabus, study progress, health ===== */
+var SUBJS=["CS 101","MA 106","MA 108","PH 108","CE 102","ME 119","PH 117"];
+var MINE={
+"CS 101":["Lecture 1: Introduction","Lecture 2: Assignment and Conditions","Lecture 3: While and For Loops","Lecture 4: Discussion 1","Lecture 5: Int and Float","Lecture 6: Streams and Characters","Lecture 7: Functions","Lecture 8: Discussion 2","Lecture 9: Recursion","Lecture 10: Arrays","Lecture 11: Structs","Lecture 12: Discussion 3","Lecture 13: More C++","Lecture 14: Algorithms","Lecture 15: The Compiler","Lecture 16: Discussion 4","Lecture 17: Pointers","Lecture 18: The Heap","Lecture 19: References","Lecture 20: Discussion 5","Lecture 21: Classes","Lecture 22: Templates","Lecture 23: Containers","Lecture 24: Input/Output and Exceptions"],
+"MA 106":["Systems of Linear Equations","Matrices and Row Reduction","Vector Spaces","Subspaces","Linear Independence","Basis and Dimension","Linear Transformations","Rank and Nullity","Matrix of a Transformation","Eigenvalues and Eigenvectors","Diagonalisation","Inner Product Spaces","Gram-Schmidt Orthogonalisation","Adjoint and Self-Adjoint Operators"],
+"MA 108":["Introduction and First-Order ODEs","Exact Equations and Integrating Factors","Linear Equations and Bernoulli's Equation","Second-Order Linear ODEs","Homogeneous Equations with Constant Coefficients","Non-Homogeneous Equations: Undetermined Coefficients","Variation of Parameters","Cauchy-Euler Equations","Series Solutions","Systems of Linear ODEs","Laplace Transform","Applications of the Laplace Transform"],
+"PH 108":["Vector Calculus Review","Electrostatics: Coulomb's Law and Electric Field","Gauss's Law","Electric Potential","Capacitance and Dielectrics","Electric Current and Resistance","Magnetic Field and the Lorentz Force","Biot-Savart Law and Ampere's Law","Electromagnetic Induction: Faraday's Law","Inductance","Magnetic Properties of Matter","Maxwell's Equations and EM Waves"],
+"CE 102":["Introduction and Fundamentals of Mechanics","Equivalent Force-Couple Systems","Equilibrium of 2D and 3D Systems","Trusses","Friction and Belt Friction","Centroid and Moment of Inertia","Virtual Work and Potential Energy","Kinematics of Particles","Kinetics: Force and Acceleration","Work-Energy and Impulse-Momentum"],
+"ME 119":["Drawing Instruments and Sheet Layout","Engineering Curves and Scales","Projection of Points","Projection of Lines","Projection of Planes","Projection of Solids","Sectional Views","Development of Surfaces","Orthographic Projections","Isometric Projections"],
+"PH 117":["Diffraction of Light","Grating Spectrometer","Fresnel's Bi-prism","Specific Charge of Electron (e/m)","Helmholtz Coils","Resonance in Series RLC","Thermal Conductivity by Lee's Disc","Centrifugal Force"]};
+function seedSyllabus(){if(meta.mineV===2&&meta.syllabus)return;var old=meta.syllabus;meta.syllabus={};SUBJS.forEach(function(s){var prev=(old&&old[s])||[];meta.syllabus[s]=MINE[s].map(function(t,i){var p=prev[i];return{t:t,d:p&&p.d?1:0}});for(var i=MINE[s].length;i<prev.length;i++)meta.syllabus[s].push(prev[i])});meta.mineV=2;saveMeta()}
+function dayStats(k){var l=tasks.filter(function(t){return occursOn(t,k)}),dn=l.filter(function(t){return occDone(t,k)});return{n:l.length,dn:dn.length,mins:dn.reduce(function(x,t){return x+t.dur},0),study:dn.filter(function(t){return t.cat==="study"}).reduce(function(x,t){return x+t.dur},0)}}
+function trkShow(v){["trkHub","trkSyl","trkProg","trkHealth"].forEach(function(id){$(id).style.display="none"});
+ if(v==="syl"){seedSyllabus();renderSyllabus();$("trkSyl").style.display=""}
+ else if(v==="prog"){renderProgress();$("trkProg").style.display=""}
+ else if(v==="health"){renderHealth();$("trkHealth").style.display=""}
+ else{trkHubLabels();$("trkHub").style.display=""}}
+function trkHubLabels(){if(meta.syllabus){var t=0,d=0;Object.keys(meta.syllabus).forEach(function(s){meta.syllabus[s].forEach(function(c){t++;if(c.d)d++})});$("trksylsub").textContent=(t?Math.round(d/t*100):0)+"% covered · "+d+"/"+t+" chapters"}
+ var wk=0;for(var i=0;i<7;i++)wk+=dayStats(ymd(new Date(Date.now()-i*86400000))).study;$("trkprogsub").textContent=(Math.round(wk/6)/10)+" h studied · last 7 days";
+ var H=meta.health;$("trkhealthsub").textContent=H&&H.weights&&H.weights.length?(H.weights[H.weights.length-1].w+" kg → goal 70 kg"):"61 kg → goal 70 kg"}
+$("soon").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b){trkShow(b.dataset.v);return}if(e.target.closest("[data-back]"))trkShow("hub")});
+/* syllabus tracker */
+var JEE2={
+"Physics":[["Current Electricity",1],["Semiconductors",1],["Thermal Properties of Matter",1],["Calorimetry",1],["Kinetic Theory of Gases",1],["Properties of Matter",1],["Fluid Mechanics",1],["Capacitance",1],["Gravitation",1],["Units and Dimensions",1],["Alternating Current",1],["Communication System",1],["Photoelectric Effect",2],["Electrostatics",2],["Rotational Motion",2],["Electromagnetic Waves",2],["Ray Optics",2],["Waves and Sound",2],["Oscillations",2],["Magnetic Effects of Current",2],["Electromagnetic Induction",2],["Center of Mass and Momentum",2],["Wave Optics",3],["Atomic Physics",3],["Work Power Energy",3],["Nuclear Physics",3],["Motion in Two Dimensions",3],["Laws of Motion",3],["Experimental Physics",4],["Motion in One Dimension",4],["Magnetism",4],["Heat Transfer",4],["Circular Motion",4],["Mathematics in Physics",4]],
+"Chemistry":[["Biomolecules",1],["Polymers",1],["P Block Elements",1],["Environmental Chemistry",1],["S Block & Hydrogen",1],["Mole Concept",1],["Surface Chemistry",1],["Atomic Structure",1],["Electrochemistry",1],["Metallurgy",1],["Solutions",1],["Coordination Compounds",2],["Chemical Thermodynamics",2],["General Organic Chemistry",2],["Hydrocarbons",2],["Haloalkanes",2],["Aldehydes and Ketones",2],["Amines",2],["Chemical Kinetics",2],["Chemical Bonding",2],["d and f Block Elements",2],["Haloarenes and Phenols",2],["Periodicity",3],["Solid State",3],["Gaseous State",3],["Purification of Organic Compounds",3],["Chemistry in Everyday Life",3],["Chemical Equilibrium",3],["Alcohols Phenols and Ethers",4],["Carboxylic Acid and Its Derivatives",4],["Ionic Equilibrium",4],["Aromatic Compounds",4],["Redox Reactions",4],["Qualitative Inorganic Chemistry",4]],
+"Mathematics":[["Matrices and Determinants",1],["Sequence and Series",1],["Straight Line",1],["Probability",1],["Complex Numbers",1],["Functions",1],["Indefinite Integration",1],["Mathematical Reasoning",1],["Statistics",1],["Vector 3D",2],["Binomial Theorem",2],["Application of Derivatives",2],["Circle",2],["Definite Integration",2],["Differential Equation",2],["Parabola",2],["Area Under Curves",2],["Quadratic Equations",2],["Vector",2],["Limits",2],["Continuity and Differentiability",3],["Hyperbola",3],["Trigonometrical Ratios",3],["Heights and Distances",3],["Trigonometrical Equations",3],["Set Theory and Relations",3],["Permutation and Combination",4],["Ellipse",4],["Differentiation",4],["Inverse Trigonometric Functions",4],["Solution of Triangle",4]]};
+var JBOX=["Done","PYQ","Test","Rev 1","Rev 2","Formula"];
+function seedJEE(){if(meta.jeeV===2&&meta.syllabusJEE)return;meta.syllabusJEE={};Object.keys(JEE2).forEach(function(s){meta.syllabusJEE[s]=JEE2[s].map(function(x){return{t:x[0],c:x[1],b:[0,0,0,0,0,0]}})});meta.jeeV=2;saveMeta()}
+function sylStore(){return $("syllist").dataset.store==="jee"?meta.syllabusJEE:meta.syllabus}
+function renderJEE(store){var h="";
+ Object.keys(JEE2).forEach(function(s){var ch=store[s]||[];ch.forEach(function(c){if(!c.b)c.b=[0,0,0,0,0,0];if(typeof c.c!=="number")c.c=0});
+  var dn=ch.filter(function(c){return c.b[0]}).length,pct=ch.length?Math.round(dn/ch.length*100):0;
+  h+='<div class="subj"><h3>'+s+"<i>"+dn+"/"+ch.length+" · "+pct+'%</i></h3><div class="sbar"><i style="width:'+pct+'%"></i></div>';
+  [1,2,3,4,0].forEach(function(cat){var group=ch.map(function(c,ix){return{c:c,i:ix}}).filter(function(x){return x.c.c===cat});if(!group.length)return;
+   if(cat)h+='<div class="jcat">Category '+cat+"</div>";
+   group.forEach(function(x){var c=x.c;h+='<div class="jrow"><div class="jname'+(c.b[0]?" done":"")+'"><span>'+esc(c.t)+'</span><button type="button" class="cx" data-cx="'+x.i+'" data-s="'+s+'" aria-label="Remove chapter">✕</button></div><div class="jboxes">'+JBOX.map(function(lb,bi){return '<label><input type="checkbox" data-jb="'+bi+'" data-ch="'+x.i+'" data-s="'+s+'"'+(c.b[bi]?" checked":"")+'><span>'+lb+"</span></label>"}).join("")+"</div></div>"})});
+  h+='<div class="addrow"><input data-chin="'+s+'" maxlength="60" placeholder="Add a chapter or topic…"><button type="button" data-add="'+s+'">Add</button></div></div>'});
+ $("syllist").innerHTML=h}
+function renderSyllabus(){var jee=meta.sylTab==="jee";$("sylJee").classList.toggle("on",jee);$("sylMine").classList.toggle("on",!jee);
+ if(jee)seedJEE();else seedSyllabus();
+ var store=jee?meta.syllabusJEE:meta.syllabus;
+ $("syllist").dataset.store=jee?"jee":"mine";
+ if(jee){renderJEE(store);return}
+ var h="";
+ SUBJS.forEach(function(s){var ch=store[s]||[],dn=ch.filter(function(c){return c.d}).length,pct=ch.length?Math.round(dn/ch.length*100):0;
+  h+='<div class="subj"><h3>'+s+"<i>"+dn+"/"+ch.length+" · "+pct+'%</i></h3><div class="sbar"><i style="width:'+pct+'%"></i></div>';
+  ch.forEach(function(c,i){h+='<label class="chap'+(c.d?" done":"")+'"><input type="checkbox" data-ch="'+i+'" data-s="'+s+'"'+(c.d?" checked":"")+'><span>'+esc(c.t)+'</span><button type="button" class="cx" data-cx="'+i+'" data-s="'+s+'" aria-label="Remove chapter">✕</button></label>'});
+  h+='<div class="addrow"><input data-chin="'+s+'" maxlength="60" placeholder="Add a chapter or topic…"><button type="button" data-add="'+s+'">Add</button></div></div>'});
+ $("syllist").innerHTML=h}
+$("sylJee").onclick=function(){meta.sylTab="jee";saveMeta();renderSyllabus()};
+$("sylMine").onclick=function(){meta.sylTab="mine";saveMeta();renderSyllabus()};
+$("syllist").addEventListener("change",function(e){
+ var jb=e.target.closest("[data-jb]");if(jb){var c=sylStore()[jb.dataset.s][+jb.dataset.ch];if(!c.b)c.b=[0,0,0,0,0,0];c.b[+jb.dataset.jb]=jb.checked?1:0;saveMeta();renderSyllabus();return}
+ var c2=e.target.closest("[data-ch]");if(!c2)return;sylStore()[c2.dataset.s][+c2.dataset.ch].d=c2.checked?1:0;saveMeta();renderSyllabus()});
+$("syllist").addEventListener("click",function(e){
+ var x=e.target.closest("[data-cx]");if(x){sylStore()[x.dataset.s].splice(+x.dataset.cx,1);saveMeta();renderSyllabus();return}
+ var a=e.target.closest("[data-add]");if(a){var inp=$("syllist").querySelector('[data-chin="'+a.dataset.add+'"]'),v=inp.value.trim();if(!v)return;if($("syllist").dataset.store==="jee")sylStore()[a.dataset.add].push({t:v,c:0,b:[0,0,0,0,0,0]});else sylStore()[a.dataset.add].push({t:v,d:0});saveMeta();renderSyllabus()}});
+/* study progress */
+function renderProgress(){var days=[];for(var i=6;i>=0;i--){var k=ymd(new Date(Date.now()-i*86400000));days.push({k:k,st:dayStats(k)})}
+ var max=60;days.forEach(function(d){if(d.st.study>max)max=d.st.study});
+ var bars=days.map(function(d){var hh=Math.round(d.st.study/max*105);return '<div class="pcol"><div class="bar" style="height:'+Math.max(hh,3)+'px"></div>'+pd(d.k).toLocaleDateString("en-IN",{weekday:"narrow"})+"<br>"+(d.st.study?(Math.round(d.st.study/6)/10)+"h":"0")+"</div>"}).join("");
+ var wk=days.reduce(function(x,d){return x+d.st.study},0),td=days.reduce(function(x,d){return x+d.st.dn},0),tt=days.reduce(function(x,d){return x+d.st.n},0);
+ var best=days.slice().sort(function(a,b){return b.st.study-a.st.study})[0];
+ var cats={};days.forEach(function(d){tasks.filter(function(t){return occursOn(t,d.k)&&occDone(t,d.k)}).forEach(function(t){cats[t.cat]=(cats[t.cat]||0)+t.dur})});
+ var catHtml=Object.keys(CATS).filter(function(c){return cats[c]}).map(function(c){return '<div class="chap"><span>'+CATS[c][0]+" "+CATS[c][1]+'</span><span style="margin-left:auto">'+dur(cats[c])+"</span></div>"}).join("");
+ $("progview").innerHTML='<div class="pstat"><div class="pchip"><b>'+(Math.round(wk/6)/10)+' h</b><small>study · last 7 days</small></div><div class="pchip"><b>'+(tt?Math.round(td/tt*100):0)+'%</b><small>tasks completed</small></div><div class="pchip"><b>'+(best.st.study?pd(best.k).toLocaleDateString("en-IN",{weekday:"long"}):"—")+'</b><small>best study day</small></div></div><div class="pgrid">'+bars+"</div>"+(catHtml||'<div class="wlist">No completed tasks yet this week — your progress will show here.</div>')+'<div id="cmpbox"></div>';
+ renderCompare()}
+/* study-hours comparison (Box B): my username vs a friend's, via study_stats */
+function pushStats(){var s=sbSess();if(!s||!s.username||!meta.sb)return;var rows=[];for(var i=0;i<7;i++){var k=ymd(new Date(Date.now()-i*86400000));rows.push({user_id:s.uid,username:s.username,date:k,study_minutes:dayStats(k).study})}
+ fetch(meta.sb.url+"/rest/v1/study_stats",{method:"POST",headers:Object.assign(sbHeaders(),{"Prefer":"resolution=merge-duplicates"}),body:JSON.stringify(rows)}).catch(function(){})}
+function fetchStats(u){return fetch(meta.sb.url+"/rest/v1/study_stats?username=eq."+encodeURIComponent(u)+"&select=date,study_minutes",{headers:sbHeaders()}).then(function(r){return r.json()}).then(function(rows){var m={};(rows||[]).forEach(function(r){m[r.date]=r.study_minutes});return m}).catch(function(){return{}})}
+function drawCmp(fm){var days=[];for(var i=6;i>=0;i--)days.push(ymd(new Date(Date.now()-i*86400000)));
+ var max=60;days.forEach(function(k){max=Math.max(max,dayStats(k).study,fm[k]||0)});
+ var cols=days.map(function(k){var a=dayStats(k).study,b=fm[k]||0;return '<div class="pcol"><div class="pbars"><i class="me" style="height:'+Math.max(Math.round(a/max*105),3)+'px"></i><i class="fr" style="height:'+Math.max(Math.round(b/max*105),3)+'px"></i></div>'+pd(k).toLocaleDateString("en-IN",{weekday:"narrow"})+"</div>"}).join("");
+ var u=(meta.friends||[])[0];
+ $("cmpchart").innerHTML='<div class="wlist" style="margin-top:10px"><span style="color:#9a85ff">■</span> You &nbsp;<span style="color:#57d9a3">■</span> @'+esc(u||"")+'</div><div class="pgrid">'+cols+"</div>"}
+function renderCompare(){var box=$("cmpbox");if(!box)return;var s=sbSess();
+ var head='<div class="subj" style="margin-top:12px"><h3>Compare study hours</h3>';
+ if(!meta.sb||!s||!s.username){box.innerHTML=head+'<div class="wlist">Log in from the 👥 People button first — then you can compare your study hours with a friend, using their username.</div></div>';return}
+ var fr=meta.friends||[];
+ var rows=fr.map(function(u){return '<div class="chap"><span>@'+esc(u)+'</span><span data-ftoday="'+esc(u)+'" style="margin-left:auto">…</span><button type="button" class="cx" data-fdel="'+esc(u)+'" aria-label="Remove friend">✕</button></div>'}).join("");
+ box.innerHTML=head+'<div class="wlist">You: <b>@'+esc(s.username)+'</b> · today <b data-mtoday>…</b></div>'+rows+'<div class="addrow"><input id="cmpin" maxlength="20" placeholder="Friend\'s username"><button type="button" id="cmpadd">Add</button></div><div id="cmpchart"></div></div>';
+ pushStats();
+ var mt=box.querySelector("[data-mtoday]");if(mt)mt.textContent=(Math.round(dayStats(today).study/6)/10)+" h";
+ if(!fr.length){$("cmpchart").innerHTML='<div class="wlist">Add a friend\'s username to see today\'s hours and the 7-day graph, side by side.</div>';return}
+ fr.forEach(function(u){fetchStats(u).then(function(m){var el=box.querySelector('[data-ftoday="'+u+'"]');if(el)el.textContent=(Math.round((m[today]||0)/6)/10)+" h today";if(u===fr[0])drawCmp(m)})})}
+$("trkProg").addEventListener("click",function(e){
+ if(e.target.id==="cmpadd"){var v=$("cmpin").value.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(v)){toast("Enter a valid username",false);return}
+  meta.friends=meta.friends||[];if(meta.friends.indexOf(v)<0)meta.friends.push(v);saveMeta();renderProgress();return}
+ var d=e.target.closest("[data-fdel]");if(d){meta.friends=meta.friends.filter(function(u){return u!==d.dataset.fdel});saveMeta();renderProgress()}});
+/* health */
+function renderHealth(){var H=meta.health,w=H.weights.length?H.weights[H.weights.length-1].w:null;
+ var pct=w?Math.max(0,Math.min(100,Math.round((w-61)/9*100))):0;
+ var now=new Date(),dow=(now.getDay()+6)%7,gymHtml="";
+ for(var i=0;i<7;i++){var d=new Date(now.getTime()+(i-dow)*86400000),k=ymd(d),on=!!H.gym[k]||tasks.some(function(t){return t.cat==="fit"&&occursOn(t,k)&&occDone(t,k)});gymHtml+='<div class="gymday'+(on?" on":"")+'">'+"MTWTFSS"[i]+"</div>"}
+ var last=H.weights.slice(-5).reverse().map(function(e){return pd(e.d).toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" — <b>"+e.w+" kg</b>"}).join("<br>");
+ $("healthview").innerHTML='<div class="subj"><h3>Weight</h3><div class="bigw">'+(w?w+" kg":"—")+'</div><div class="sbar"><i style="width:'+pct+'%"></i></div><div class="wlist">Goal: 61 → 70 kg · '+pct+'% there</div><div class="hrow"><input id="win" type="number" step="0.1" min="40" max="150" placeholder="Today\'s kg"><button type="button" id="wadd">Save weight</button></div>'+(last?'<div class="wlist">'+last+"</div>":"")+'</div><div class="subj"><h3>Gym this week</h3><div class="gymweek">'+gymHtml+'</div><div class="hrow"><button type="button" id="gymtoday">'+(H.gym[today]?"✔ Gym done today (tap to undo)":"Mark gym today")+"</button></div></div>"}
+$("trkHealth").addEventListener("click",function(e){
+ if(e.target.id==="wadd"){var v=parseFloat($("win").value);if(!(v>=40&&v<=150)){toast("Enter a weight between 40 and 150 kg",false);return}
+  var H=meta.health,ex=H.weights.filter(function(x){return x.d===today})[0];if(ex)ex.w=v;else H.weights.push({d:today,w:v});saveMeta();renderHealth();toast("Weight saved ⚖️",false);return}
+ if(e.target.id==="gymtoday"){var H2=meta.health;if(H2.gym[today])delete H2.gym[today];else H2.gym[today]=1;saveMeta();renderHealth()}});
 renderStrip(false);render();setInterval(tick,15000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
 })();
