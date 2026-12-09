@@ -276,6 +276,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .hchip{flex:1;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 6px;font-size:13px;text-align:center}
 .rdash{border-top:2px dashed rgba(255,255,255,.35);margin-top:auto;padding-top:10px;color:#ffd98a;font-size:13.5px}
 .upbtn{display:block;text-align:center;background:#fff;color:#111;border-radius:14px;padding:12px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.lbox{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;margin-bottom:12px;color:#fff;text-decoration:none}
+.lbox .li{font-size:30px}
+.lbox b{font-size:16.5px;display:block}
+.lbox small{color:rgba(255,255,255,.6);font-size:12.5px}
+.lbox .go{margin-left:auto;color:#8fd0ff;font-size:20px}
 .fscreen.open{display:block}
 .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,12,.5),rgba(5,6,12,.22) 42%,rgba(5,6,12,.6))}
@@ -445,7 +450,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div id="trkSyl" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div class="segrow"><button type="button" class="segbtn" id="sylJee">JEE</button><button type="button" class="segbtn" id="sylMine">Mine</button></div><div id="syllist"></div></div>
   <div id="trkProg" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div id="progview"></div></div>
   <div id="trkHealth" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div id="healthview"></div></div>
-  <div id="trkRes" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div class="segrow"><button type="button" class="segbtn" id="resJee">JEE</button><button type="button" class="segbtn" id="resMine">Mine</button></div><div id="resup"><label class="upbtn" for="resfile">⬆ Upload a PDF or image</label><input id="resfile" type="file" accept="application/pdf,image/*" multiple style="display:none"><div class="wlist" id="resact" style="margin-bottom:8px"></div></div><div id="reslist"></div></div>
+  <div id="trkRes" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div class="segrow"><button type="button" class="segbtn" id="resJee">JEE</button><button type="button" class="segbtn" id="resMine">Mine</button></div><div id="resup"><label class="upbtn" for="resfile">⬆ Upload a PDF or image</label><input id="resfile" type="file" accept="application/pdf,image/*" multiple style="display:none"><div class="wlist" id="resact" style="margin-bottom:8px"></div></div><div id="reslinks"></div><div id="reslist"></div></div>
  </div>
 </div>
 <div class="tsheet" id="psheet" role="dialog" aria-modal="true" aria-label="Parking list">
@@ -1306,7 +1311,10 @@ $("trkHealth").addEventListener("click",function(e){
  if(e.target.id==="gymtoday"){var H2=meta.health;if(H2.gym[today])delete H2.gym[today];else H2.gym[today]=1;saveMeta();renderHealth()}});
 /* resources: shared PDFs and images (Supabase Storage bucket "resources", folders jee/ and mine/) */
 function resPrefix(){return meta.resTab==="mine"?"mine/":"jee/"}
+var RESLINKS={jee:[{icon:"⚛️",title:"Physics",sub:"JEE Main Question Banks · Google Drive",url:"https://drive.google.com/drive/folders/1I2TsfXwPIqA5t7JHV7JKeoJ50nGIA4IK"},{icon:"🧪",title:"Chemistry",sub:"2025 April · Chapter-wise Question Bank",url:"https://drive.google.com/file/d/1jOBfk4xtJOwflrZgM6wooBF87tSoWaZF/view"},{icon:"🧪",title:"Chemistry",sub:"2025 January · Chapter-wise Question Bank",url:"https://drive.google.com/file/d/1mqcLDAhMTMJK4_RL8ghyoaMv7a75fjtw/view"},{icon:"🧪",title:"Chemistry",sub:"2024 April · All Chapters · MathonGo",url:"https://www.mathongo.com/iit-jee/jee-main-chemistry-chapter-wise-questions-with-solutions-april-2024"},{icon:"🧪",title:"Chemistry",sub:"2024 January · All Chapters · MathonGo",url:"https://www.mathongo.com/iit-jee/jee-main-chemistry-chapter-wise-questions-with-solutions-january-2024"},{icon:"🧪",title:"Chemistry",sub:"2023 April · All Chapters · MathonGo",url:"https://www.mathongo.com/iit-jee/jee-main-chemistry-chapter-wise-questions-with-solutions-april-2023"},{icon:"🧪",title:"Chemistry",sub:"2023 January · All Chapters · MathonGo",url:"https://www.mathongo.com/iit-jee/jee-main-chemistry-chapter-wise-questions-with-solutions-january-2023"},{icon:"🧪",title:"Chemistry",sub:"2022 July · All Chapters · MathonGo",url:"https://www.mathongo.com/iit-jee/jee-main-chemistry-chapter-wise-questions-with-solutions-july-2022"},{icon:"🧪",title:"Chemistry",sub:"2022 June · All Chapters · MathonGo",url:"https://www.mathongo.com/iit-jee/jee-main-chemistry-chapter-wise-questions-with-solutions-june-2022"},{icon:"📐",title:"Mathematics",sub:"Top 100 PYQs · Last 7 Years",url:"https://drive.google.com/file/d/1jnn3T5D9WcPx6udf6D88c6vg-moaLSDe/view"},{icon:"📐",title:"Mathematics",sub:"Top 500 PYQs · Diwali Gift",url:"https://drive.google.com/file/d/19gKXGKWxoMUb4RrfMjtrwOzqLCgQp7xI/view"}],mine:[]};
+function renderResLinks(){var arr=RESLINKS[meta.resTab]||[];$("reslinks").innerHTML=arr.map(function(x){return '<a class="lbox" href="'+x.url+'" target="_blank" rel="noopener"><span class="li">'+x.icon+'</span><span><b>'+x.title+'</b><small>'+x.sub+'</small></span><span class="go">↗</span></a>'}).join("")}
 function renderRes(){var jee=meta.resTab!=="mine";$("resJee").classList.toggle("on",jee);$("resMine").classList.toggle("on",!jee);
+ renderResLinks();
  var box=$("reslist");
  if(!meta.sb){$("resup").style.display="none";box.innerHTML='<div class="wlist">Set up People first (the 👥 People button) — resources live on the same server, so everyone can share files.</div>';return}
  $("resup").style.display="";
