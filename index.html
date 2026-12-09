@@ -260,6 +260,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .jboxes{display:flex;gap:6px}
 .jboxes label{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:rgba(255,255,255,.55);flex:1}
 .jboxes input{width:19px;height:19px;accent-color:#57d9a3}
+.tcard{position:relative;border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:18px;color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:7px;min-height:262px;font:inherit;overflow:hidden}
+.c-syl{background:linear-gradient(165deg,#1a5d7d,#0b3247 60%,#092839)}
+.c-prog{background:linear-gradient(165deg,#5d57ab,#443c82 60%,#372f6b)}
+.c-health{background:linear-gradient(165deg,#b25c76,#8a4258 60%,#71374b)}
+.c-res{background:linear-gradient(165deg,#9d762c,#7a5a1e 60%,#5f4715)}
+.tpill{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.05em}
+.temoji{font-size:42px;line-height:1.1}
+.tcard b{font-size:22.5px;line-height:1.15}
+.tcard small{color:rgba(255,255,255,.78);font-size:14px}
+.tbar{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:auto}
+.tbar i{display:block;height:100%;background:#39d0c4;border-radius:99px}
+.tspark{margin-top:auto}
+.hchips{display:flex;gap:8px;margin-top:auto}
+.hchip{flex:1;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 6px;font-size:13px;text-align:center}
+.rdash{border-top:2px dashed rgba(255,255,255,.35);margin-top:auto;padding-top:10px;color:#ffd98a;font-size:13.5px}
+.upbtn{display:block;text-align:center;background:#fff;color:#111;border-radius:14px;padding:12px;font-weight:700;cursor:pointer;margin-bottom:10px}
 .fscreen.open{display:block}
 .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,12,.5),rgba(5,6,12,.22) 42%,rgba(5,6,12,.6))}
@@ -326,7 +342,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 </main>
 
 <button class="fab" id="add">Add task</button>
-<button class="edge-arrow left" id="arrL" type="button" aria-label="Coming soon">‹</button>
+<button class="edge-arrow left" id="arrL" type="button" aria-label="Tracker">‹</button>
 <button class="edge-arrow right" id="arrR" type="button" aria-label="Focus timer">›</button>
 <div class="scrim" id="scrim"></div>
 
@@ -420,15 +436,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div class="trktitle">📈 Tracker</div>
   <div id="trkHub">
    <div class="trkgrid">
-    <button type="button" class="trkbox" data-v="syl"><span>📚</span><b>Syllabus tracker</b><small id="trksylsub">Chapter by chapter</small></button>
-    <button type="button" class="trkbox" data-v="prog"><span>📊</span><b>Study progress</b><small id="trkprogsub">This week</small></button>
-    <button type="button" class="trkbox" data-v="health"><span>❤️</span><b>Health</b><small id="trkhealthsub">Weight and gym</small></button>
-    <button type="button" class="trkbox"><span>✨</span><b>Coming soon</b><small>Something new</small></button>
+    <button type="button" class="tcard c-syl" data-v="syl"><span class="tpill">START</span><span class="temoji">📚</span><b>Syllabus tracker</b><small id="trksylsub">Chapter by chapter</small><span class="tbar"><i id="trksylbar" style="width:0%"></i></span></button>
+    <button type="button" class="tcard c-prog" data-v="prog"><span class="tpill">INSIGHTS →</span><span class="temoji">📊</span><b>Study progress</b><small id="trkprogsub">This week</small><span class="tspark"><svg width="86" height="40" viewBox="0 0 86 40" fill="none"><polyline points="2,34 24,16 42,26 62,10 82,4" stroke="#b7a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="16" r="4" fill="#0b3247" stroke="#b7a6ff" stroke-width="3"/><circle cx="42" cy="26" r="4" fill="#443c82" stroke="#b7a6ff" stroke-width="3"/><circle cx="82" cy="4" r="4" fill="#443c82" stroke="#b7a6ff" stroke-width="3"/></svg></span></button>
+    <button type="button" class="tcard c-health" data-v="health"><span class="temoji">❤️</span><b>Health</b><small id="trkhealthsub">Weight and gym</small><span class="hchips"><span class="hchip">🏋️ <b id="hwork">0</b> workouts</span><span class="hchip">⚖️ <b id="hwt">— kg</b></span></span></button>
+    <button type="button" class="tcard c-res" data-v="res"><span class="tpill">SHARE</span><span class="temoji">✨</span><b>Resources</b><small>PDFs, images and notes</small><span class="rdash">Shared by everyone</span></button>
    </div>
   </div>
   <div id="trkSyl" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div class="segrow"><button type="button" class="segbtn" id="sylJee">JEE</button><button type="button" class="segbtn" id="sylMine">Mine</button></div><div id="syllist"></div></div>
   <div id="trkProg" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div id="progview"></div></div>
   <div id="trkHealth" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div id="healthview"></div></div>
+  <div id="trkRes" style="display:none"><button type="button" class="trkback" data-back>← Back</button><div class="segrow"><button type="button" class="segbtn" id="resJee">JEE</button><button type="button" class="segbtn" id="resMine">Mine</button></div><div id="resup"><label class="upbtn" for="resfile">⬆ Upload a PDF or image</label><input id="resfile" type="file" accept="application/pdf,image/*" multiple style="display:none"><div class="wlist" id="resact" style="margin-bottom:8px"></div></div><div id="reslist"></div></div>
  </div>
 </div>
 <div class="tsheet" id="psheet" role="dialog" aria-modal="true" aria-label="Parking list">
@@ -480,6 +497,11 @@ create table if not exists public.study_stats (user_id uuid not null, username t
 alter table public.study_stats enable row level security;
 create policy "stats readable" on public.study_stats for select using (true);
 create policy "own stats write" on public.study_stats for all using (auth.uid() = user_id) with check (auth.uid() = user_id);</textarea>
+   <div class="steps"><b>Step 4 — Resources storage:</b> in the same SQL Editor, run this once too. It creates the shared file space where anyone logged in can upload PDFs and images.</div>
+   <textarea id="ressql" readonly rows="6">insert into storage.buckets (id, name, public) values ('resources', 'resources', true) on conflict (id) do nothing;
+create policy "resources read" on storage.objects for select using (bucket_id = 'resources');
+create policy "resources upload" on storage.objects for insert with check (bucket_id = 'resources' and auth.role() = 'authenticated');
+create policy "resources delete own" on storage.objects for delete using (bucket_id = 'resources' and owner = auth.uid());</textarea>
    <label for="sburl">Project URL</label>
    <input id="sburl" placeholder="https://xxxx.supabase.co" autocomplete="off">
    <label for="sbkey">anon public key</label>
@@ -601,6 +623,7 @@ if(!meta.theme)meta.theme="auto";if(typeof meta.alerts!=="number")meta.alerts=0;
 if(!meta.health)meta.health={weights:[],gym:{}};if(!meta.health.weights)meta.health.weights=[];if(!meta.health.gym)meta.health.gym={};
 if(!meta.friends)meta.friends=[];
 if(!meta.sylTab)meta.sylTab="jee";
+if(!meta.resTab)meta.resTab="jee";
 function applyTheme(){var t=meta.theme||"auto";if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);var b=$("themebtn");if(b)b.textContent="🎨 Theme · "+t.charAt(0).toUpperCase()+t.slice(1)}
 applyTheme();
 /* carry forward: unfinished one-time tasks from past days roll into today */
@@ -1190,14 +1213,17 @@ var MINE={
 "PH 117":["Diffraction of Light","Grating Spectrometer","Fresnel's Bi-prism","Specific Charge of Electron (e/m)","Helmholtz Coils","Resonance in Series RLC","Thermal Conductivity by Lee's Disc","Centrifugal Force"]};
 function seedSyllabus(){if(meta.mineV===2&&meta.syllabus)return;var old=meta.syllabus;meta.syllabus={};SUBJS.forEach(function(s){var prev=(old&&old[s])||[];meta.syllabus[s]=MINE[s].map(function(t,i){var p=prev[i];return{t:t,d:p&&p.d?1:0}});for(var i=MINE[s].length;i<prev.length;i++)meta.syllabus[s].push(prev[i])});meta.mineV=2;saveMeta()}
 function dayStats(k){var l=tasks.filter(function(t){return occursOn(t,k)}),dn=l.filter(function(t){return occDone(t,k)});return{n:l.length,dn:dn.length,mins:dn.reduce(function(x,t){return x+t.dur},0),study:dn.filter(function(t){return t.cat==="study"}).reduce(function(x,t){return x+t.dur},0)}}
-function trkShow(v){["trkHub","trkSyl","trkProg","trkHealth"].forEach(function(id){$(id).style.display="none"});
+function trkShow(v){["trkHub","trkSyl","trkProg","trkHealth","trkRes"].forEach(function(id){$(id).style.display="none"});
  if(v==="syl"){seedSyllabus();renderSyllabus();$("trkSyl").style.display=""}
  else if(v==="prog"){renderProgress();$("trkProg").style.display=""}
  else if(v==="health"){renderHealth();$("trkHealth").style.display=""}
+ else if(v==="res"){renderRes();$("trkRes").style.display=""}
  else{trkHubLabels();$("trkHub").style.display=""}}
-function trkHubLabels(){if(meta.syllabus){var t=0,d=0;Object.keys(meta.syllabus).forEach(function(s){meta.syllabus[s].forEach(function(c){t++;if(c.d)d++})});$("trksylsub").textContent=(t?Math.round(d/t*100):0)+"% covered · "+d+"/"+t+" chapters"}
+function trkHubLabels(){if(meta.syllabus){var t=0,d=0;Object.keys(meta.syllabus).forEach(function(s){meta.syllabus[s].forEach(function(c){t++;if(c.d)d++})});var pc=t?Math.round(d/t*100):0;$("trksylsub").textContent=pc+"% covered · "+d+"/"+t+" chapters";$("trksylbar").style.width=pc+"%"}
  var wk=0;for(var i=0;i<7;i++)wk+=dayStats(ymd(new Date(Date.now()-i*86400000))).study;$("trkprogsub").textContent=(Math.round(wk/6)/10)+" h studied · last 7 days";
- var H=meta.health;$("trkhealthsub").textContent=H&&H.weights&&H.weights.length?(H.weights[H.weights.length-1].w+" kg"):"Weight and gym"}
+ var H=meta.health;$("trkhealthsub").textContent="Weight and gym";
+ var wo=Object.keys(H.gym||{}).length+tasks.filter(function(t){return t.cat==="fit"&&t.done&&!isRecur(t)}).length;$("hwork").textContent=wo;
+ $("hwt").textContent=H.weights&&H.weights.length?(H.weights[H.weights.length-1].w+" kg"):"— kg"}
 $("soon").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b){trkShow(b.dataset.v);return}if(e.target.closest("[data-back]"))trkShow("hub")});
 /* syllabus tracker */
 var JEE2={
@@ -1278,6 +1304,31 @@ $("trkHealth").addEventListener("click",function(e){
  if(e.target.id==="wadd"){var v=parseFloat($("win").value);if(!(v>=40&&v<=150)){toast("Enter a weight between 40 and 150 kg",false);return}
   var H=meta.health,ex=H.weights.filter(function(x){return x.d===today})[0];if(ex)ex.w=v;else H.weights.push({d:today,w:v});saveMeta();renderHealth();toast("Weight saved ⚖️",false);return}
  if(e.target.id==="gymtoday"){var H2=meta.health;if(H2.gym[today])delete H2.gym[today];else H2.gym[today]=1;saveMeta();renderHealth()}});
+/* resources: shared PDFs and images (Supabase Storage bucket "resources", folders jee/ and mine/) */
+function resPrefix(){return meta.resTab==="mine"?"mine/":"jee/"}
+function renderRes(){var jee=meta.resTab!=="mine";$("resJee").classList.toggle("on",jee);$("resMine").classList.toggle("on",!jee);
+ var box=$("reslist");
+ if(!meta.sb){$("resup").style.display="none";box.innerHTML='<div class="wlist">Set up People first (the 👥 People button) — resources live on the same server, so everyone can share files.</div>';return}
+ $("resup").style.display="";
+ $("resact").textContent=sbSess()?"":"Log in via People to upload — viewing is open to everyone.";
+ box.innerHTML='<div class="wlist">Loading…</div>';
+ fetch(meta.sb.url+"/storage/v1/object/list/resources",{method:"POST",headers:Object.assign(sbHeaders(),{"Content-Type":"application/json"}),body:JSON.stringify({prefix:resPrefix(),limit:100,offset:0,sortBy:{column:"created_at",order:"desc"}})}).then(function(r){return r.json()}).then(function(items){
+  if(!Array.isArray(items)){box.innerHTML='<div class="wlist">Resources storage is not set up yet — run Step 4 (Resources SQL) from the People sheet once, then come back.</div>';return}
+  if(!items.length){box.innerHTML='<div class="wlist">Nothing here yet — be the first to contribute.</div>';return}
+  var s=sbSess();
+  box.innerHTML=items.map(function(it){var disp=it.name.split("_").slice(2).join("_")||it.name,own=s&&it.name.indexOf(s.uid+"_")===0,isImg=/\.(png|jpe?g|webp|gif)$/i.test(it.name);
+   return '<div class="chap"><span>'+(isImg?"🖼":"📕")+" "+esc(disp)+'</span><span style="margin-left:auto;display:flex;gap:4px;align-items:center"><button type="button" class="cx" data-ropen="'+esc(it.name)+'" style="color:#8fd0ff;font-size:13.5px">Open</button>'+(own?'<button type="button" class="cx" data-rdel="'+esc(it.name)+'" aria-label="Delete file">✕</button>':"")+"</span></div>"}).join("");
+ }).catch(function(){box.innerHTML='<div class="wlist">Could not load the list — check your connection.</div>'})}
+$("resJee").onclick=function(){meta.resTab="jee";saveMeta();renderRes()};
+$("resMine").onclick=function(){meta.resTab="mine";saveMeta();renderRes()};
+$("trkRes").addEventListener("click",function(e){
+ var o=e.target.closest("[data-ropen]");if(o){window.open(meta.sb.url+"/storage/v1/object/public/resources/"+resPrefix()+encodeURIComponent(o.dataset.ropen),"_blank");return}
+ var d=e.target.closest("[data-rdel]");if(d){fetch(meta.sb.url+"/storage/v1/object/resources",{method:"DELETE",headers:Object.assign(sbHeaders(),{"Content-Type":"application/json"}),body:JSON.stringify({prefixes:[resPrefix()+d.dataset.rdel]})}).then(function(){toast("Deleted",false);renderRes()}).catch(function(){toast("Delete failed",false)})}});
+function upRes(f,s){if(f.size>20*1024*1024){toast("Skipped "+f.name+" — over 20 MB",false);return Promise.resolve()}
+ var name=s.uid+"_"+Date.now()+"_"+f.name.replace(/[^\w.\-]+/g,"_");
+ return fetch(meta.sb.url+"/storage/v1/object/resources/"+resPrefix()+encodeURIComponent(name),{method:"POST",headers:{apikey:meta.sb.key,Authorization:"Bearer "+s.access,"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f}).then(function(r){if(!r.ok)throw 0;toast("Uploaded "+f.name+" ✔",false)}).catch(function(){toast("Upload failed for "+f.name,false)})}
+$("resfile").addEventListener("change",function(){var files=Array.prototype.slice.call($("resfile").files||[]);if(!files.length)return;var s=sbSess();if(!s){toast("Log in via People first",false);$("resfile").value="";return}
+ var chain=Promise.resolve();files.forEach(function(f){chain=chain.then(function(){return upRes(f,s)})});chain.then(function(){renderRes()});$("resfile").value=""});
 renderStrip(false);render();setInterval(tick,15000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
 })();
