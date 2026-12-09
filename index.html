@@ -180,6 +180,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 @keyframes cfall{to{transform:translateY(48vh) rotate(680deg);opacity:0}}
 .tsheet{position:fixed;inset:0;z-index:40;background:rgba(4,6,16,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center}
 .tsheet.open{display:flex}
+.tsheet .tcard{max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .tcard{width:100%;max-width:480px;background:var(--surface);border:1px solid var(--gb);border-bottom:0;border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
 .tcard .tt{font-family:var(--serif,Georgia,serif);font-size:26px;margin-bottom:4px}
 .tcard .tsub{color:var(--muted);font-size:13.5px;margin-bottom:12px;min-height:18px}
