@@ -278,6 +278,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .livepill{text-align:center;font-size:13px;color:var(--muted);padding:8px 0 0}
 .livepill b{color:#57d9a3}
 #flive{color:rgba(255,255,255,.88);font-size:14.5px;text-align:center;min-height:20px;margin-top:2px}
+.peoplebar{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.peoplebar::-webkit-scrollbar{display:none}
+.pchip{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px 5px 5px;white-space:nowrap;cursor:pointer;font:inherit;font-size:14px;color:var(--text)}
+.pava{width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#7a5cf0,#3aa9f0);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;flex:none}
 .upbtn{display:block;text-align:center;background:#fff;color:#111;border-radius:14px;padding:12px;font-weight:700;cursor:pointer;margin-bottom:10px}
 .lbox{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;margin-bottom:12px;color:#fff;text-decoration:none}
 .lbox .li{font-size:30px}
@@ -326,6 +330,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
     <div class="track"><i id="prog"></i></div>
   </header>
   <div id="livepill" class="livepill" style="display:none"></div>
+  <div id="peoplebar" class="peoplebar" style="display:none"></div>
   <nav class="days" id="days" aria-label="Choose a day"></nav>
   <section id="focus" aria-live="polite"></section>
   <div class="utilbar" id="utilbar">
@@ -489,6 +494,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   </div>
  </div>
 </div>
+<div class="tsheet" id="personsheet" role="dialog" aria-modal="true" aria-label="Person">
+ <div class="tcard">
+  <div class="tt" id="persontt">Person</div>
+  <div class="steps" id="persongoal"></div>
+  <div class="steps" id="personstudy"></div>
+  <div class="steps">Read-only — you can see their goal and study time, not change anything.</div>
+  <button class="mbtn" id="personx" type="button">Close</button>
+ </div>
+</div>
 <div class="tsheet" id="acctsheet" role="dialog" aria-modal="true" aria-label="People accounts">
  <div class="tcard">
   <div class="tt">👥 People</div>
@@ -516,6 +530,13 @@ create policy "resources delete own" on storage.objects for delete using (bucket
    <textarea id="pressql" readonly rows="5">create table if not exists public.presence_beats (client_id text primary key, last_seen timestamptz not null default now(), focusing boolean not null default false);
 alter table public.presence_beats enable row level security;
 create policy "presence open" on public.presence_beats for all using (true) with check (true);</textarea>
+   <div class="steps"><b>Step 6 — People and the shared tracker:</b> run this once too. It lets everyone see each other's goal, and makes the syllabus tracker shared — one person's tick shows for everybody.</div>
+   <textarea id="shsql" readonly rows="9">alter table public.profiles add column if not exists goal text default '';
+create policy "own profile update" on public.profiles for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create table if not exists public.shared_chapters (track text not null, subject text not null, chapter text not null, box int not null default 0, done boolean not null default false, updated_by text, updated_at timestamptz default now(), primary key (track, subject, chapter, box));
+alter table public.shared_chapters enable row level security;
+create policy "shared read" on public.shared_chapters for select using (true);
+create policy "shared write" on public.shared_chapters for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');</textarea>
    <label for="sburl">Project URL</label>
    <input id="sburl" placeholder="https://xxxx.supabase.co" autocomplete="off">
    <label for="sbkey">anon public key</label>
@@ -544,7 +565,9 @@ create policy "presence open" on public.presence_beats for all using (true) with
   <div id="sbme" style="display:none">
    <div class="tsub">Logged in as <b id="sbuname"></b></div>
    <div class="tsub" id="sbstatus">☁️ Connected</div>
+   <div class="field"><label>My goal (everyone on the site can see it)</label><input id="sbgoal" maxlength="80" placeholder="e.g. JEE 2027 · 99 percentile" autocomplete="off"></div>
    <div class="row">
+    <button class="btn" id="sbgoalsave" type="button">Save my goal</button>
     <button class="btn ghost" id="sblogout" type="button">Log out</button>
     <button class="btn" id="sbsync" type="button">Sync now</button>
    </div>
@@ -909,7 +932,7 @@ function findGap(dateStr,durM){var occ=tasks.filter(function(t){return occursOn(
  return 1440-cur>=durM?cur:-1}
 function shOpen(id){$(id).classList.add("open")}
 function shClose(id){$(id).classList.remove("open")}
-["psheet","bsheet","usheet","csheet","acctsheet","aisheet"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))shClose(id)})});
+["psheet","bsheet","usheet","csheet","acctsheet","aisheet","personsheet"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))shClose(id)})});
 /* ghost day */
 $("ghostbtn").onclick=function(){meta.ghost=!meta.ghost;saveMeta();syncUtil();render();toast(meta.ghost?"👻 Ghost on — last week's same day now shows behind today":"Ghost off",false)};
 /* rest day */
@@ -1129,7 +1152,7 @@ function pullSync(){var s=sbSess();if(!s||!meta.sb)return Promise.resolve(false)
   if(row.updated_at>last){var keep={sb:meta.sb,gemKey:meta.gemKey,gemModel:meta.gemModel};tasks=row.tasks||[];meta=Object.assign(row.meta||{},keep);save();saveMeta();applyTheme();renderStrip(false);render();localStorage.setItem("timeline.sync",row.updated_at);sbStatus("☁️ Synced — data from your account");return true}
   pushSync();return false}).catch(function(){sbStatus("Offline — showing this device's data");return false})}
 function renderAcct(){var has=!!meta.sb,s=sbSess();
- $("sbconf").style.display=has?"none":"";$("sblogin").style.display=has&&!s?"":"none";$("sbme").style.display=has&&s?"":"none";
+ $("sbconf").style.display=has?"none":"";$("sblogin").style.display=has&&!s?"":"none";$("sbme").style.display=has&&s?"":"none";if(has&&s)sbGoalPrefill();
  if(has&&s){$("sbuname").textContent="@"+(s.username||"");sbStatus("☁️ Connected")}}
 $("peoplebtn").onclick=function(){renderAcct();shOpen("acctsheet")};
 $("sbclose").onclick=function(){shClose("acctsheet")};$("sbclose2").onclick=function(){shClose("acctsheet")};
@@ -1141,6 +1164,8 @@ $("sbsave").onclick=function(){var u=$("sburl").value.trim().replace(/\/+$/,""),
  meta.sb={url:u,key:k};saveMeta();$("sberr").textContent="";renderAcct();toast("Server settings saved ✔",false)};
 $("sbsync").onclick=function(){sbStatus("Syncing…");pullSync()};
 $("sblogout").onclick=function(){sbSetSess(null);localStorage.removeItem("timeline.sync");renderAcct();toast("Logged out — this device's data stays as it is",false)};
+$("sbgoalsave").onclick=function(){var s=sbSess();if(!s||!meta.sb)return;var v=$("sbgoal").value.trim();fetch(meta.sb.url+"/rest/v1/profiles?user_id=eq."+s.uid,{method:"PATCH",headers:Object.assign(sbHeaders(),{"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify({goal:v})}).then(function(r){toast(r.ok?"Goal saved ✔":"Could not save the goal",false);if(r.ok)loadPeople()}).catch(function(){toast("Could not save the goal",false)})};
+function sbGoalPrefill(){var s=sbSess();if(!s||!meta.sb)return;fetch(meta.sb.url+"/rest/v1/profiles?user_id=eq."+s.uid+"&select=goal",{headers:sbHeaders()}).then(function(r){return r.json()}).then(function(rows){var g=$("sbgoal");if(g&&rows&&rows[0]&&document.activeElement!==g)g.value=rows[0].goal||""}).catch(function(){})}
 $("acsignup").onclick=function(){var un=$("acuser").value.trim().toLowerCase(),em=$("acemail").value.trim(),pw=$("acpass").value;
  if(!/^[a-z0-9_]{3,20}$/.test(un)){$("acerr").textContent="Username: 3–20 characters, small letters, numbers or _ only.";return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("acerr").textContent="Enter a valid email.";return}
@@ -1228,12 +1253,12 @@ var MINE={
 function seedSyllabus(){if(meta.mineV===2&&meta.syllabus)return;var old=meta.syllabus;meta.syllabus={};SUBJS.forEach(function(s){var prev=(old&&old[s])||[];meta.syllabus[s]=MINE[s].map(function(t,i){var p=prev[i];return{t:t,d:p&&p.d?1:0}});for(var i=MINE[s].length;i<prev.length;i++)meta.syllabus[s].push(prev[i])});meta.mineV=2;saveMeta()}
 function dayStats(k){var l=tasks.filter(function(t){return occursOn(t,k)}),dn=l.filter(function(t){return occDone(t,k)});return{n:l.length,dn:dn.length,mins:dn.reduce(function(x,t){return x+t.dur},0),study:dn.filter(function(t){return t.cat==="study"}).reduce(function(x,t){return x+t.dur},0)}}
 function trkShow(v){["trkHub","trkSyl","trkProg","trkHealth","trkRes"].forEach(function(id){$(id).style.display="none"});
- if(v==="syl"){seedSyllabus();renderSyllabus();$("trkSyl").style.display=""}
+ if(v==="syl"){seedSyllabus();renderSyllabus();$("trkSyl").style.display="";if(shMode())loadShared().then(function(){renderSyllabus()})}
  else if(v==="prog"){renderProgress();$("trkProg").style.display=""}
  else if(v==="health"){renderHealth();$("trkHealth").style.display=""}
  else if(v==="res"){renderRes();$("trkRes").style.display=""}
- else{trkHubLabels();$("trkHub").style.display=""}}
-function trkHubLabels(){if(meta.syllabus){var t=0,d=0;Object.keys(meta.syllabus).forEach(function(s){meta.syllabus[s].forEach(function(c){t++;if(c.d)d++})});var pc=t?Math.round(d/t*100):0;$("trksylsub").textContent=pc+"% covered · "+d+"/"+t+" chapters";$("trksylbar").style.width=pc+"%"}
+ else{trkHubLabels();$("trkHub").style.display="";if(shMode())loadShared().then(function(){trkHubLabels()})}}
+function trkHubLabels(){if(meta.syllabus){var t=0,d=0;Object.keys(meta.syllabus).forEach(function(s){meta.syllabus[s].forEach(function(c){t++;if(shMode()?shVal("mine",s,c.t,0):c.d)d++})});var pc=t?Math.round(d/t*100):0;$("trksylsub").textContent=pc+"% covered · "+d+"/"+t+" chapters";$("trksylbar").style.width=pc+"%"}
  var wk=0;for(var i=0;i<7;i++)wk+=dayStats(ymd(new Date(Date.now()-i*86400000))).study;$("trkprogsub").textContent=(Math.round(wk/6)/10)+" h studied · last 7 days";
  var H=meta.health;$("trkhealthsub").textContent="Weight and gym";
  var wo=Object.keys(H.gym||{}).length+tasks.filter(function(t){return t.cat==="fit"&&t.done&&!isRecur(t)}).length;$("hwork").textContent=wo;
@@ -1249,11 +1274,11 @@ function seedJEE(){if(meta.jeeV===2&&meta.syllabusJEE)return;meta.syllabusJEE={}
 function sylStore(){return $("syllist").dataset.store==="jee"?meta.syllabusJEE:meta.syllabus}
 function renderJEE(store){var h="";
  Object.keys(JEE2).forEach(function(s){var ch=store[s]||[];ch.forEach(function(c){if(!c.b)c.b=[0,0,0,0,0,0];if(typeof c.c!=="number")c.c=0});
-  var dn=ch.filter(function(c){return c.b[0]}).length,pct=ch.length?Math.round(dn/ch.length*100):0;
+  var dn=ch.filter(function(c){return shMode()?shVal("jee",s,c.t,0):c.b[0]}).length,pct=ch.length?Math.round(dn/ch.length*100):0;
   h+='<div class="subj"><h3>'+s+"<i>"+dn+"/"+ch.length+" · "+pct+'%</i></h3><div class="sbar"><i style="width:'+pct+'%"></i></div>';
   [1,2,3,4,0].forEach(function(cat){var group=ch.map(function(c,ix){return{c:c,i:ix}}).filter(function(x){return x.c.c===cat});if(!group.length)return;
    if(cat)h+='<div class="jcat">Category '+cat+"</div>";
-   group.forEach(function(x){var c=x.c;h+='<div class="jrow"><div class="jname'+(c.b[0]?" done":"")+'"><span>'+esc(c.t)+'</span><button type="button" class="cx" data-cx="'+x.i+'" data-s="'+s+'" aria-label="Remove chapter">✕</button></div><div class="jboxes">'+JBOX.map(function(lb,bi){return '<label><input type="checkbox" data-jb="'+bi+'" data-ch="'+x.i+'" data-s="'+s+'"'+(c.b[bi]?" checked":"")+'><span>'+lb+"</span></label>"}).join("")+"</div></div>"})});
+   group.forEach(function(x){var c=x.c;h+='<div class="jrow"><div class="jname'+((shMode()?shVal("jee",s,c.t,0):c.b[0])?" done":"")+'"><span>'+esc(c.t)+'</span><button type="button" class="cx" data-cx="'+x.i+'" data-s="'+s+'" aria-label="Remove chapter">✕</button></div><div class="jboxes">'+JBOX.map(function(lb,bi){return '<label><input type="checkbox" data-jb="'+bi+'" data-ch="'+x.i+'" data-s="'+s+'"'+((shMode()?shVal("jee",s,c.t,bi):c.b[bi])?" checked":"")+'><span>'+lb+"</span></label>"}).join("")+"</div></div>"})});
   h+='<div class="addrow"><input data-chin="'+s+'" maxlength="60" placeholder="Add a chapter or topic…"><button type="button" data-add="'+s+'">Add</button></div></div>'});
  $("syllist").innerHTML=h}
 function renderSyllabus(){var jee=meta.sylTab==="jee";$("sylJee").classList.toggle("on",jee);$("sylMine").classList.toggle("on",!jee);
@@ -1262,16 +1287,20 @@ function renderSyllabus(){var jee=meta.sylTab==="jee";$("sylJee").classList.togg
  $("syllist").dataset.store=jee?"jee":"mine";
  if(jee){renderJEE(store);return}
  var h="";
- SUBJS.forEach(function(s){var ch=store[s]||[],dn=ch.filter(function(c){return c.d}).length,pct=ch.length?Math.round(dn/ch.length*100):0;
+ SUBJS.forEach(function(s){var ch=store[s]||[],dn=ch.filter(function(c){return shMode()?shVal("mine",s,c.t,0):c.d}).length,pct=ch.length?Math.round(dn/ch.length*100):0;
   h+='<div class="subj"><h3>'+s+"<i>"+dn+"/"+ch.length+" · "+pct+'%</i></h3><div class="sbar"><i style="width:'+pct+'%"></i></div>';
-  ch.forEach(function(c,i){h+='<label class="chap'+(c.d?" done":"")+'"><input type="checkbox" data-ch="'+i+'" data-s="'+s+'"'+(c.d?" checked":"")+'><span>'+esc(c.t)+'</span><button type="button" class="cx" data-cx="'+i+'" data-s="'+s+'" aria-label="Remove chapter">✕</button></label>'});
+  ch.forEach(function(c,i){var dv=shMode()?shVal("mine",s,c.t,0):c.d;h+='<label class="chap'+(dv?" done":"")+'"><input type="checkbox" data-ch="'+i+'" data-s="'+s+'"'+(dv?" checked":"")+'><span>'+esc(c.t)+'</span><button type="button" class="cx" data-cx="'+i+'" data-s="'+s+'" aria-label="Remove chapter">✕</button></label>'});
   h+='<div class="addrow"><input data-chin="'+s+'" maxlength="60" placeholder="Add a chapter or topic…"><button type="button" data-add="'+s+'">Add</button></div></div>'});
  $("syllist").innerHTML=h}
 $("sylJee").onclick=function(){meta.sylTab="jee";saveMeta();renderSyllabus()};
 $("sylMine").onclick=function(){meta.sylTab="mine";saveMeta();renderSyllabus()};
 $("syllist").addEventListener("change",function(e){
- var jb=e.target.closest("[data-jb]");if(jb){var c=sylStore()[jb.dataset.s][+jb.dataset.ch];if(!c.b)c.b=[0,0,0,0,0,0];c.b[+jb.dataset.jb]=jb.checked?1:0;saveMeta();renderSyllabus();return}
- var c2=e.target.closest("[data-ch]");if(!c2)return;sylStore()[c2.dataset.s][+c2.dataset.ch].d=c2.checked?1:0;saveMeta();renderSyllabus()});
+ var jb=e.target.closest("[data-jb]");if(jb){var c=sylStore()[jb.dataset.s][+jb.dataset.ch];
+  if(shMode()){if(!sbSess()){toast("Log in via People to tick the shared tracker",false);renderSyllabus();return}shSet("jee",jb.dataset.s,c.t,+jb.dataset.jb,jb.checked);renderSyllabus();return}
+  if(!c.b)c.b=[0,0,0,0,0,0];c.b[+jb.dataset.jb]=jb.checked?1:0;saveMeta();renderSyllabus();return}
+ var c2=e.target.closest("[data-ch]");if(!c2)return;var c3=sylStore()[c2.dataset.s][+c2.dataset.ch];
+ if(shMode()){if(!sbSess()){toast("Log in via People to tick the shared tracker",false);renderSyllabus();return}shSet("mine",c2.dataset.s,c3.t,0,c2.checked);renderSyllabus();return}
+ c3.d=c2.checked?1:0;saveMeta();renderSyllabus()});
 $("syllist").addEventListener("click",function(e){
  var x=e.target.closest("[data-cx]");if(x){sylStore()[x.dataset.s].splice(+x.dataset.cx,1);saveMeta();renderSyllabus();return}
  var a=e.target.closest("[data-add]");if(a){var inp=$("syllist").querySelector('[data-chin="'+a.dataset.add+'"]'),v=inp.value.trim();if(!v)return;if($("syllist").dataset.store==="jee")sylStore()[a.dataset.add].push({t:v,c:0,b:[0,0,0,0,0,0]});else sylStore()[a.dataset.add].push({t:v,d:0});saveMeta();renderSyllabus()}});
@@ -1346,6 +1375,22 @@ function upRes(f,s){if(f.size>20*1024*1024){toast("Skipped "+f.name+" — over 2
  return fetch(meta.sb.url+"/storage/v1/object/resources/"+resPrefix()+encodeURIComponent(name),{method:"POST",headers:{apikey:meta.sb.key,Authorization:"Bearer "+s.access,"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f}).then(function(r){if(!r.ok)throw 0;toast("Uploaded "+f.name+" ✔",false)}).catch(function(){toast("Upload failed for "+f.name,false)})}
 $("resfile").addEventListener("change",function(){var files=Array.prototype.slice.call($("resfile").files||[]);if(!files.length)return;var s=sbSess();if(!s){toast("Log in via People first",false);$("resfile").value="";return}
  var chain=Promise.resolve();files.forEach(function(f){chain=chain.then(function(){return upRes(f,s)})});chain.then(function(){renderRes()});$("resfile").value=""});
+/* people strip, public goals and the shared syllabus (server-backed) */
+var peopleCache={},sharedMap={};
+function shMode(){return !!meta.sb}
+function shVal(track,s,t,box){return !!sharedMap[track+"|"+s+"|"+t+"|"+box]}
+function shSet(track,s,t,box,val){sharedMap[track+"|"+s+"|"+t+"|"+box]=val;var ss=sbSess();if(!ss)return;
+ fetch(meta.sb.url+"/rest/v1/shared_chapters",{method:"POST",headers:Object.assign(sbHeaders(),{"Prefer":"resolution=merge-duplicates"}),body:JSON.stringify({track:track,subject:s,chapter:t,box:box,done:val,updated_by:ss.username||"",updated_at:new Date().toISOString()})}).catch(function(){})}
+function loadShared(){if(!meta.sb)return Promise.resolve();return fetch(meta.sb.url+"/rest/v1/shared_chapters?select=track,subject,chapter,box,done",{headers:presHeaders()}).then(function(r){return r.json()}).then(function(rows){if(Array.isArray(rows)){sharedMap={};rows.forEach(function(x){sharedMap[x.track+"|"+x.subject+"|"+x.chapter+"|"+x.box]=!!x.done})}}).catch(function(){})}
+function loadPeople(){if(!meta.sb)return;fetch(meta.sb.url+"/rest/v1/profiles?select=username,goal&order=username",{headers:presHeaders()}).then(function(r){return r.json()}).then(function(rows){
+ if(!Array.isArray(rows)||!rows.length)return;peopleCache={};rows.forEach(function(p){peopleCache[p.username]=p});
+ var bar=$("peoplebar");bar.style.display="flex";bar.innerHTML=rows.map(function(p){return '<button type="button" class="pchip" data-person="'+esc(p.username)+'"><span class="pava">'+esc((p.username||"?").charAt(0).toUpperCase())+'</span>'+esc(p.username)+"</button>"}).join("");
+}).catch(function(){})}
+$("peoplebar").addEventListener("click",function(e){var b=e.target.closest("[data-person]");if(!b)return;var u=b.dataset.person,p=peopleCache[u]||{};
+ $("persontt").textContent="@"+u;$("persongoal").innerHTML="<b>Goal:</b> "+(p.goal?esc(p.goal):"Not set yet");$("personstudy").textContent="Loading their study time…";shOpen("personsheet");
+ fetchStats(u).then(function(m){var tot=0;Object.keys(m).forEach(function(k){tot+=m[k]});$("personstudy").innerHTML="<b>Studied today:</b> "+(Math.round((m[today]||0)/6)/10)+" h<br><b>Last 7 days:</b> "+(Math.round(tot/6)/10)+" h"})});
+$("personx").onclick=function(){shClose("personsheet")};
+setTimeout(function(){loadPeople();loadShared()},3500);
 /* live presence: how many people are on the site right now (People server config needed; login not needed) */
 var CID=null;try{CID=localStorage.getItem("timeline.cid");if(!CID){CID="c"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("timeline.cid",CID)}}catch(e){CID="c"+Date.now().toString(36)}
 function presHeaders(){if(sbSess())return sbHeaders();return{apikey:meta.sb.key,Authorization:"Bearer "+meta.sb.key,"Content-Type":"application/json"}}
