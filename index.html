@@ -422,7 +422,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
    <div class="trkgrid">
     <button type="button" class="trkbox" data-v="syl"><span>📚</span><b>Syllabus tracker</b><small id="trksylsub">Chapter by chapter</small></button>
     <button type="button" class="trkbox" data-v="prog"><span>📊</span><b>Study progress</b><small id="trkprogsub">This week</small></button>
-    <button type="button" class="trkbox" data-v="health"><span>❤️</span><b>Health</b><small id="trkhealthsub">61 kg → 70 kg</small></button>
+    <button type="button" class="trkbox" data-v="health"><span>❤️</span><b>Health</b><small id="trkhealthsub">Weight and gym</small></button>
     <button type="button" class="trkbox"><span>✨</span><b>Coming soon</b><small>Something new</small></button>
    </div>
   </div>
@@ -1197,7 +1197,7 @@ function trkShow(v){["trkHub","trkSyl","trkProg","trkHealth"].forEach(function(i
  else{trkHubLabels();$("trkHub").style.display=""}}
 function trkHubLabels(){if(meta.syllabus){var t=0,d=0;Object.keys(meta.syllabus).forEach(function(s){meta.syllabus[s].forEach(function(c){t++;if(c.d)d++})});$("trksylsub").textContent=(t?Math.round(d/t*100):0)+"% covered · "+d+"/"+t+" chapters"}
  var wk=0;for(var i=0;i<7;i++)wk+=dayStats(ymd(new Date(Date.now()-i*86400000))).study;$("trkprogsub").textContent=(Math.round(wk/6)/10)+" h studied · last 7 days";
- var H=meta.health;$("trkhealthsub").textContent=H&&H.weights&&H.weights.length?(H.weights[H.weights.length-1].w+" kg → goal 70 kg"):"61 kg → goal 70 kg"}
+ var H=meta.health;$("trkhealthsub").textContent=H&&H.weights&&H.weights.length?(H.weights[H.weights.length-1].w+" kg"):"Weight and gym"}
 $("soon").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b){trkShow(b.dataset.v);return}if(e.target.closest("[data-back]"))trkShow("hub")});
 /* syllabus tracker */
 var JEE2={
@@ -1270,11 +1270,10 @@ $("trkProg").addEventListener("click",function(e){
  var d=e.target.closest("[data-fdel]");if(d){meta.friends=meta.friends.filter(function(u){return u!==d.dataset.fdel});saveMeta();renderProgress()}});
 /* health */
 function renderHealth(){var H=meta.health,w=H.weights.length?H.weights[H.weights.length-1].w:null;
- var pct=w?Math.max(0,Math.min(100,Math.round((w-61)/9*100))):0;
  var now=new Date(),dow=(now.getDay()+6)%7,gymHtml="";
  for(var i=0;i<7;i++){var d=new Date(now.getTime()+(i-dow)*86400000),k=ymd(d),on=!!H.gym[k]||tasks.some(function(t){return t.cat==="fit"&&occursOn(t,k)&&occDone(t,k)});gymHtml+='<div class="gymday'+(on?" on":"")+'">'+"MTWTFSS"[i]+"</div>"}
  var last=H.weights.slice(-5).reverse().map(function(e){return pd(e.d).toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" — <b>"+e.w+" kg</b>"}).join("<br>");
- $("healthview").innerHTML='<div class="subj"><h3>Weight</h3><div class="bigw">'+(w?w+" kg":"—")+'</div><div class="sbar"><i style="width:'+pct+'%"></i></div><div class="wlist">Goal: 61 → 70 kg · '+pct+'% there</div><div class="hrow"><input id="win" type="number" step="0.1" min="40" max="150" placeholder="Today\'s kg"><button type="button" id="wadd">Save weight</button></div>'+(last?'<div class="wlist">'+last+"</div>":"")+'</div><div class="subj"><h3>Gym this week</h3><div class="gymweek">'+gymHtml+'</div><div class="hrow"><button type="button" id="gymtoday">'+(H.gym[today]?"✔ Gym done today (tap to undo)":"Mark gym today")+"</button></div></div>"}
+ $("healthview").innerHTML='<div class="subj"><h3>Weight</h3><div class="bigw">'+(w?w+" kg":"—")+'</div><div class="hrow"><input id="win" type="number" step="0.1" min="40" max="150" placeholder="Today\'s kg"><button type="button" id="wadd">Save weight</button></div>'+(last?'<div class="wlist">'+last+"</div>":"")+'</div><div class="subj"><h3>Gym this week</h3><div class="gymweek">'+gymHtml+'</div><div class="hrow"><button type="button" id="gymtoday">'+(H.gym[today]?"✔ Gym done today (tap to undo)":"Mark gym today")+"</button></div></div>"}
 $("trkHealth").addEventListener("click",function(e){
  if(e.target.id==="wadd"){var v=parseFloat($("win").value);if(!(v>=40&&v<=150)){toast("Enter a weight between 40 and 150 kg",false);return}
   var H=meta.health,ex=H.weights.filter(function(x){return x.d===today})[0];if(ex)ex.w=v;else H.weights.push({d:today,w:v});saveMeta();renderHealth();toast("Weight saved ⚖️",false);return}
