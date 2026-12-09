@@ -275,6 +275,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .hchips{display:flex;gap:8px;margin-top:auto}
 .hchip{flex:1;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 6px;font-size:13px;text-align:center}
 .rdash{border-top:2px dashed rgba(255,255,255,.35);margin-top:auto;padding-top:10px;color:#ffd98a;font-size:13.5px}
+.livepill{text-align:center;font-size:13px;color:var(--muted);padding:8px 0 0}
+.livepill b{color:#57d9a3}
+#flive{color:rgba(255,255,255,.88);font-size:14.5px;text-align:center;min-height:20px;margin-top:2px}
 .upbtn{display:block;text-align:center;background:#fff;color:#111;border-radius:14px;padding:12px;font-weight:700;cursor:pointer;margin-bottom:10px}
 .lbox{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;margin-bottom:12px;color:#fff;text-decoration:none}
 .lbox .li{font-size:30px}
@@ -322,6 +325,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
     <div class="sum" id="sum"></div>
     <div class="track"><i id="prog"></i></div>
   </header>
+  <div id="livepill" class="livepill" style="display:none"></div>
   <nav class="days" id="days" aria-label="Choose a day"></nav>
   <section id="focus" aria-live="polite"></section>
   <div class="utilbar" id="utilbar">
@@ -429,6 +433,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
    <button class="fbtn" id="fwp" type="button">🖼 Wallpaper</button>
    <button class="fbtn solid" id="fdone" type="button">Done</button>
   </div>
+  <div id="flive"></div>
   <div id="fen"><div class="fenq">Session complete ✔ — how is your energy?</div><div class="fenrow"><button type="button" data-e="3">⚡ Fresh</button><button type="button" data-e="2">😐 OK</button><button type="button" data-e="1">😴 Tired</button></div></div>
   <button class="ffull" id="ffull" type="button">⛶ Full screen</button>
  </div>
@@ -507,6 +512,10 @@ create policy "own stats write" on public.study_stats for all using (auth.uid() 
 create policy "resources read" on storage.objects for select using (bucket_id = 'resources');
 create policy "resources upload" on storage.objects for insert with check (bucket_id = 'resources' and auth.role() = 'authenticated');
 create policy "resources delete own" on storage.objects for delete using (bucket_id = 'resources' and owner = auth.uid());</textarea>
+   <div class="steps"><b>Step 5 — Live presence:</b> run this once too. It creates the small table behind the "people active now" counter on the home screen and inside the focus timer.</div>
+   <textarea id="pressql" readonly rows="5">create table if not exists public.presence_beats (client_id text primary key, last_seen timestamptz not null default now(), focusing boolean not null default false);
+alter table public.presence_beats enable row level security;
+create policy "presence open" on public.presence_beats for all using (true) with check (true);</textarea>
    <label for="sburl">Project URL</label>
    <input id="sburl" placeholder="https://xxxx.supabase.co" autocomplete="off">
    <label for="sbkey">anon public key</label>
@@ -1337,6 +1346,20 @@ function upRes(f,s){if(f.size>20*1024*1024){toast("Skipped "+f.name+" — over 2
  return fetch(meta.sb.url+"/storage/v1/object/resources/"+resPrefix()+encodeURIComponent(name),{method:"POST",headers:{apikey:meta.sb.key,Authorization:"Bearer "+s.access,"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f}).then(function(r){if(!r.ok)throw 0;toast("Uploaded "+f.name+" ✔",false)}).catch(function(){toast("Upload failed for "+f.name,false)})}
 $("resfile").addEventListener("change",function(){var files=Array.prototype.slice.call($("resfile").files||[]);if(!files.length)return;var s=sbSess();if(!s){toast("Log in via People first",false);$("resfile").value="";return}
  var chain=Promise.resolve();files.forEach(function(f){chain=chain.then(function(){return upRes(f,s)})});chain.then(function(){renderRes()});$("resfile").value=""});
+/* live presence: how many people are on the site right now (People server config needed; login not needed) */
+var CID=null;try{CID=localStorage.getItem("timeline.cid");if(!CID){CID="c"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("timeline.cid",CID)}}catch(e){CID="c"+Date.now().toString(36)}
+function presHeaders(){if(sbSess())return sbHeaders();return{apikey:meta.sb.key,Authorization:"Bearer "+meta.sb.key,"Content-Type":"application/json"}}
+function presBeat(){if(!meta.sb)return;
+ fetch(meta.sb.url+"/rest/v1/presence_beats",{method:"POST",headers:Object.assign(presHeaders(),{"Prefer":"resolution=merge-duplicates"}),body:JSON.stringify({client_id:CID,last_seen:new Date().toISOString(),focusing:!!fT})}).catch(function(){});
+ presCount()}
+function presCount(){if(!meta.sb)return;var since=new Date(Date.now()-90000).toISOString();
+ fetch(meta.sb.url+"/rest/v1/presence_beats?select=client_id,focusing&last_seen=gt."+encodeURIComponent(since),{headers:presHeaders()}).then(function(r){return r.json()}).then(function(rows){
+  if(!Array.isArray(rows)){$("livepill").style.display="none";return}
+  var total=rows.length,othersFoc=rows.filter(function(x){return x.focusing&&x.client_id!==CID}).length;
+  var lp=$("livepill");lp.style.display="";lp.innerHTML="🟢 <b>"+total+"</b> "+(total===1?"person":"people")+" active now";
+  $("flive").textContent=!fT?"":(othersFoc===0?"Just you focusing right now":othersFoc===1?"You and 1 other are focusing right now":"You and "+othersFoc+" others are focusing right now");
+ }).catch(function(){})}
+setInterval(presBeat,30000);setTimeout(presBeat,2500);
 renderStrip(false);render();setInterval(tick,15000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
 })();
