@@ -200,6 +200,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .quick{display:flex;gap:8px;margin:0 2px 12px}
 .quick input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--gb);border-radius:14px;padding:12px 14px;color:var(--text);font:inherit}
 .quick button{background:var(--grad);color:#fff;border:0;border-radius:14px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+.amsg{padding:9px 12px;border-radius:14px;margin:6px 0;max-width:88%;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.amsg.you{background:var(--grad);color:#fff;margin-left:auto;width:fit-content}
+.amsg.ai{background:var(--surface2);color:var(--text);width:fit-content}
+#aimsgs{max-height:44vh;overflow-y:auto;margin:8px 0;padding:2px}
+.airow{display:flex;gap:8px;margin-top:8px}
+.airow input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--gb);border-radius:14px;padding:12px 14px;color:var(--text);font:inherit}
+.airow button{background:var(--grad);color:#fff;border:0;border-radius:14px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+#sbsql{width:100%;min-height:110px;background:var(--surface2);color:var(--text);border:1px solid var(--gb);border-radius:12px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace}
+.steps{font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0}
+.steps b{color:var(--text)}
 .fscreen.open{display:block}
 .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,12,.5),rgba(5,6,12,.22) 42%,rgba(5,6,12,.6))}
@@ -256,6 +266,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
    <button type="button" id="themebtn">🎨 Theme · Auto</button>
    <button type="button" id="bkbtn">💾 Backup</button>
    <button type="button" id="rsbtn">📥 Restore</button>
+   <button type="button" id="peoplebtn">👥 People</button>
+   <button type="button" id="aibtn">✨ Ask AI</button>
   </div>
   <div class="quick"><input id="qin" maxlength="90" placeholder="Quick add: Physics kal 7pm 2 ghante…" autocomplete="off"><button type="button" id="qadd">Add</button></div>
   <input type="file" id="rsfile" accept="application/json,.json" style="display:none">
@@ -387,6 +399,78 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div class="row">
    <button class="btn ghost" id="bclose" type="button">Close</button>
    <button class="btn" id="bspend" type="button">Take break</button>
+  </div>
+ </div>
+</div>
+<div class="tsheet" id="acctsheet" role="dialog" aria-modal="true" aria-label="People accounts">
+ <div class="tcard">
+  <div class="tt">👥 People</div>
+  <div id="sbconf">
+   <div class="tsub">One-time server setup (5 minutes). Your data will live on your own free Supabase server, tied to your username — safe on any device.</div>
+   <div class="steps"><b>1.</b> supabase.com → Start your project → sign in with GitHub → New project (any name, region Singapore).<br><b>2.</b> Left menu → <b>SQL Editor</b> → paste the SQL below → Run.<br><b>3.</b> Authentication → Providers → Email → turn <b>OFF</b> "Confirm email".<br><b>4.</b> Settings → API → copy the <b>Project URL</b> and <b>anon public</b> key into the boxes below.</div>
+   <label for="sbsql">SQL (copy all of it)</label>
+   <textarea id="sbsql" readonly>create table if not exists public.profiles (username text primary key, user_id uuid not null unique, created_at timestamptz default now());
+create table if not exists public.user_data (user_id uuid primary key, tasks jsonb not null default '[]'::jsonb, meta jsonb not null default '{}'::jsonb, updated_at timestamptz default now());
+alter table public.profiles enable row level security;
+alter table public.user_data enable row level security;
+create policy "usernames readable" on public.profiles for select using (true);
+create policy "own profile insert" on public.profiles for insert with check (auth.uid() = user_id);
+create policy "own data all" on public.user_data for all using (auth.uid() = user_id) with check (auth.uid() = user_id);</textarea>
+   <label for="sburl">Project URL</label>
+   <input id="sburl" placeholder="https://xxxx.supabase.co" autocomplete="off">
+   <label for="sbkey">anon public key</label>
+   <input id="sbkey" placeholder="eyJ…" autocomplete="off">
+   <div class="err" id="sberr"></div>
+   <div class="row">
+    <button class="btn ghost" id="sbclose" type="button">Close</button>
+    <button class="btn" id="sbsave" type="button">Save server settings</button>
+   </div>
+  </div>
+  <div id="sblogin" style="display:none">
+   <div class="tsub">Your username is yours alone — the server will not let anyone else take it.</div>
+   <label for="acuser">Username</label>
+   <input id="acuser" maxlength="20" placeholder="e.g. sudhanshu_99" autocomplete="off">
+   <label for="acemail">Email</label>
+   <input id="acemail" type="email" placeholder="you@example.com" autocomplete="off">
+   <label for="acpass">Password</label>
+   <input id="acpass" type="password" placeholder="min 6 characters" autocomplete="off">
+   <div class="err" id="acerr"></div>
+   <div class="row">
+    <button class="btn ghost" id="aclogin" type="button">Log in</button>
+    <button class="btn" id="acsignup" type="button">Create account</button>
+   </div>
+   <div class="steps" style="margin-top:10px">For <b>Log in</b> you only need email + password. <span id="sbreset1" style="text-decoration:underline;cursor:pointer">Change server settings</span></div>
+  </div>
+  <div id="sbme" style="display:none">
+   <div class="tsub">Logged in as <b id="sbuname"></b></div>
+   <div class="tsub" id="sbstatus">☁️ Connected</div>
+   <div class="row">
+    <button class="btn ghost" id="sblogout" type="button">Log out</button>
+    <button class="btn" id="sbsync" type="button">Sync now</button>
+   </div>
+   <div class="steps" style="margin-top:10px">Your tasks save to the server automatically a few seconds after every change. Logging in on another phone or browser brings everything back. <span id="sbreset2" style="text-decoration:underline;cursor:pointer">Change server settings</span></div>
+   <div class="row"><button class="btn ghost" id="sbclose2" type="button">Close</button></div>
+  </div>
+ </div>
+</div>
+<div class="tsheet" id="aisheet" role="dialog" aria-modal="true" aria-label="Ask AI">
+ <div class="tcard">
+  <div class="tt">✨ Ask AI</div>
+  <div id="aikeyrow">
+   <div class="tsub">Paste your free Gemini API key (from Google AI Studio). It stays only on this device.</div>
+   <label for="aikey">Gemini API key</label>
+   <input id="aikey" placeholder="AIza…" autocomplete="off">
+   <div class="err" id="aierr"></div>
+   <div class="row">
+    <button class="btn ghost" id="aiclose1" type="button">Close</button>
+    <button class="btn" id="aisavekey" type="button">Save key</button>
+   </div>
+  </div>
+  <div id="aichat" style="display:none">
+   <div class="tsub">Try: "Kal ke liye physics ka plan bana do" · "Aaj kitna padha?" · "25 minute ka timer lagao" <span id="aikeychg" style="text-decoration:underline;cursor:pointer">Change key</span></div>
+   <div id="aimsgs"></div>
+   <div class="airow"><input id="aiin" maxlength="300" placeholder="Ask anything…" autocomplete="off"><button type="button" id="aisend">Send</button></div>
+   <div class="row" style="margin-top:10px"><button class="btn ghost" id="aiclose2" type="button">Close</button></div>
   </div>
  </div>
 </div>
@@ -721,7 +805,7 @@ function findGap(dateStr,durM){var occ=tasks.filter(function(t){return occursOn(
  return 1440-cur>=durM?cur:-1}
 function shOpen(id){$(id).classList.add("open")}
 function shClose(id){$(id).classList.remove("open")}
-["psheet","bsheet","usheet","csheet"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))shClose(id)})});
+["psheet","bsheet","usheet","csheet","acctsheet","aisheet"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))shClose(id)})});
 /* ghost day */
 $("ghostbtn").onclick=function(){meta.ghost=!meta.ghost;saveMeta();syncUtil();render();toast(meta.ghost?"👻 Ghost on — last week's same day now shows behind today":"Ghost off",false)};
 /* rest day */
@@ -916,6 +1000,117 @@ $("rsfile").addEventListener("change",function(){var f=this.files&&this.files[0]
  r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.tasks))throw 0;
   tasks=d.tasks;if(d.meta)meta=d.meta;save();saveMeta();applyTheme();syncAlertBtn();renderStrip(false);render();toast("Backup restored ✔ — everything is back",false)}catch(e){toast("That file is not a Timeline backup",false)}};
  r.readAsText(f);this.value=""});
+/* ===== People: Supabase accounts + cloud sync ===== */
+var sbT=null;
+function sbSess(){try{return JSON.parse(localStorage.getItem("timeline.session")||"null")}catch(e){return null}}
+function sbSetSess(x){if(x)localStorage.setItem("timeline.session",JSON.stringify(x));else localStorage.removeItem("timeline.session")}
+function sbStatus(t){var e=$("sbstatus");if(e)e.textContent=t}
+function sbHeaders(){var s=sbSess();return{"apikey":meta.sb.key,"Authorization":"Bearer "+(s?s.access:meta.sb.key),"Content-Type":"application/json"}}
+function queueSync(){if(!sbSess()||!meta.sb)return;clearTimeout(sbT);sbT=setTimeout(pushSync,2500)}
+var _sv0=save;save=function(){_sv0();queueSync()};
+var _sm0=saveMeta;saveMeta=function(){_sm0();queueSync()};
+function cleanMeta(){var m={};Object.keys(meta).forEach(function(k){if(k!=="sb"&&k!=="gemKey")m[k]=meta[k]});return m}
+function pushSync(){var s=sbSess();if(!s||!meta.sb)return;var stamp=new Date().toISOString();
+ fetch(meta.sb.url+"/rest/v1/user_data",{method:"POST",headers:Object.assign(sbHeaders(),{"Prefer":"resolution=merge-duplicates"}),body:JSON.stringify({user_id:s.uid,tasks:tasks,meta:cleanMeta(),updated_at:stamp})})
+ .then(function(r){if(r.ok){localStorage.setItem("timeline.sync",stamp);sbStatus("☁️ Synced · "+new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}))}else sbStatus("Sync failed — will retry on the next change")})
+ .catch(function(){sbStatus("Offline — will sync when back online")})}
+function sbRefresh(){var s=sbSess();if(!s||!s.refresh)return Promise.resolve(false);
+ return fetch(meta.sb.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{"apikey":meta.sb.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh})})
+ .then(function(r){return r.json()}).then(function(j){if(j.access_token){s.access=j.access_token;if(j.refresh_token)s.refresh=j.refresh_token;sbSetSess(s);return true}return false}).catch(function(){return false})}
+function sbFetch(path){return fetch(meta.sb.url+path,{headers:sbHeaders()}).then(function(r){if(r.status===401&&sbSess())return sbRefresh().then(function(ok){if(ok)return fetch(meta.sb.url+path,{headers:sbHeaders()});return r});return r})}
+function pullSync(){var s=sbSess();if(!s||!meta.sb)return Promise.resolve(false);
+ return sbFetch("/rest/v1/user_data?user_id=eq."+s.uid+"&select=tasks,meta,updated_at").then(function(r){return r.json()}).then(function(rows){
+  if(!rows||!rows.length){pushSync();sbStatus("☁️ Connected — local data uploaded");return false}
+  var row=rows[0],last=localStorage.getItem("timeline.sync")||"";
+  if(row.updated_at>last){var keep={sb:meta.sb,gemKey:meta.gemKey,gemModel:meta.gemModel};tasks=row.tasks||[];meta=Object.assign(row.meta||{},keep);save();saveMeta();applyTheme();renderStrip(false);render();localStorage.setItem("timeline.sync",row.updated_at);sbStatus("☁️ Synced — data from your account");return true}
+  pushSync();return false}).catch(function(){sbStatus("Offline — showing this device's data");return false})}
+function renderAcct(){var has=!!meta.sb,s=sbSess();
+ $("sbconf").style.display=has?"none":"";$("sblogin").style.display=has&&!s?"":"none";$("sbme").style.display=has&&s?"":"none";
+ if(has&&s){$("sbuname").textContent="@"+(s.username||"");sbStatus("☁️ Connected")}}
+$("peoplebtn").onclick=function(){renderAcct();shOpen("acctsheet")};
+$("sbclose").onclick=function(){shClose("acctsheet")};$("sbclose2").onclick=function(){shClose("acctsheet")};
+function sbReset(){$("sbconf").style.display="";$("sblogin").style.display="none";$("sbme").style.display="none";if(meta.sb){$("sburl").value=meta.sb.url;$("sbkey").value=meta.sb.key}}
+$("sbreset1").onclick=sbReset;$("sbreset2").onclick=sbReset;
+$("sbsave").onclick=function(){var u=$("sburl").value.trim().replace(/\/+$/,""),k=$("sbkey").value.trim();
+ if(!/^https:\/\/.+\.supabase\.co$/.test(u)){$("sberr").textContent="That does not look like a Supabase Project URL.";return}
+ if(k.length<20){$("sberr").textContent="That key looks too short — copy the anon public key.";return}
+ meta.sb={url:u,key:k};saveMeta();$("sberr").textContent="";renderAcct();toast("Server settings saved ✔",false)};
+$("sbsync").onclick=function(){sbStatus("Syncing…");pullSync()};
+$("sblogout").onclick=function(){sbSetSess(null);localStorage.removeItem("timeline.sync");renderAcct();toast("Logged out — this device's data stays as it is",false)};
+$("acsignup").onclick=function(){var un=$("acuser").value.trim().toLowerCase(),em=$("acemail").value.trim(),pw=$("acpass").value;
+ if(!/^[a-z0-9_]{3,20}$/.test(un)){$("acerr").textContent="Username: 3–20 characters, small letters, numbers or _ only.";return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("acerr").textContent="Enter a valid email.";return}
+ if(pw.length<6){$("acerr").textContent="Password must be at least 6 characters.";return}
+ $("acerr").textContent="Checking username…";
+ fetch(meta.sb.url+"/rest/v1/profiles?username=eq."+encodeURIComponent(un)+"&select=username",{headers:sbHeaders()}).then(function(r){return r.json()}).then(function(rows){
+  if(rows&&rows.length){$("acerr").textContent="❌ @"+un+" is already taken — try another.";return}
+  $("acerr").textContent="Creating your account…";
+  return fetch(meta.sb.url+"/auth/v1/signup",{method:"POST",headers:{"apikey":meta.sb.key,"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw})}).then(function(r){return r.json()}).then(function(j){
+   if(j.error||j.code){$("acerr").textContent="Signup failed: "+((j.error&&j.error.message)||j.msg||"try again");return}
+   var uid=j.user&&j.user.id,acc=j.access_token,ref=j.refresh_token;
+   if(!uid){$("acerr").textContent="Account created, but email confirmation seems ON. In Supabase: Authentication → Providers → Email → turn OFF Confirm email, then Log in.";return}
+   if(!acc){$("acerr").textContent="Account created — now tap Log in with the same email + password.";return}
+   sbSetSess({access:acc,refresh:ref,uid:uid,email:em,username:un});
+   fetch(meta.sb.url+"/rest/v1/profiles",{method:"POST",headers:sbHeaders(),body:JSON.stringify({username:un,user_id:uid})}).then(function(){
+    localStorage.removeItem("timeline.sync");pushSync();renderAcct();toast("Welcome, @"+un+" 🎉 Your data is now on the server",false)})})})
+ .catch(function(){$("acerr").textContent="Network problem — check the Project URL and your connection."})};
+$("aclogin").onclick=function(){var em=$("acemail").value.trim(),pw=$("acpass").value;
+ if(!em||!pw){$("acerr").textContent="Enter your email and password.";return}
+ $("acerr").textContent="Logging in…";
+ fetch(meta.sb.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"apikey":meta.sb.key,"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw})}).then(function(r){return r.json()}).then(function(j){
+  if(!j.access_token){$("acerr").textContent="Login failed: "+((j.error_description||j.msg||"wrong email or password"));return}
+  sbSetSess({access:j.access_token,refresh:j.refresh_token,uid:j.user.id,email:em,username:""});
+  sbFetch("/rest/v1/profiles?user_id=eq."+j.user.id+"&select=username").then(function(r){return r.json()}).then(function(rows){
+   var s=sbSess();if(rows&&rows.length)s.username=rows[0].username;sbSetSess(s);renderAcct();pullSync();toast("Logged in ✔",false)})})
+ .catch(function(){$("acerr").textContent="Network problem — check your connection."})};
+/* ===== Ask AI: Gemini assistant with app tools ===== */
+var aiHist=[],aiBusyFlag=false;
+function aiAddMsg(who,text){var d=document.createElement("div");d.className="amsg "+who;d.textContent=text;$("aimsgs").appendChild(d);$("aimsgs").scrollTop=$("aimsgs").scrollHeight;return d}
+function gemDiscover(){return fetch("https://generativelanguage.googleapis.com/v1beta/models?key="+meta.gemKey).then(function(r){return r.json()}).then(function(j){
+ var ms=(j.models||[]).map(function(m){return m.name.replace("models/","")}).filter(function(n){return /^gemini-[\d.]+-flash$/.test(n)});ms.sort().reverse();
+ if(ms.length){meta.gemModel=ms[0];saveMeta()}return meta.gemModel||null})}
+var AI_TOOLS=[{functionDeclarations:[
+ {name:"add_task",description:"Add a task to the user's timeline",parameters:{type:"OBJECT",properties:{title:{type:"STRING"},date:{type:"STRING",description:"YYYY-MM-DD"},start:{type:"STRING",description:"HH:MM, 24-hour"},minutes:{type:"NUMBER"},category:{type:"STRING",enum:["study","work","fit","break","me"]}},required:["title","date","start","minutes"]}},
+ {name:"list_tasks",description:"List the tasks planned for a date",parameters:{type:"OBJECT",properties:{date:{type:"STRING",description:"YYYY-MM-DD"}},required:["date"]}},
+ {name:"mark_done",description:"Mark a task as done. Get its id from list_tasks first.",parameters:{type:"OBJECT",properties:{id:{type:"NUMBER"},date:{type:"STRING",description:"YYYY-MM-DD"}},required:["id","date"]}},
+ {name:"start_timer",description:"Start a focus timer for the given minutes",parameters:{type:"OBJECT",properties:{minutes:{type:"NUMBER"}},required:["minutes"]}},
+ {name:"day_summary",description:"Summary of a date: tasks done/total and total planned minutes",parameters:{type:"OBJECT",properties:{date:{type:"STRING",description:"YYYY-MM-DD"}},required:["date"]}}]}];
+function aiExec(name,a){try{
+ if(name==="add_task"){var st=tm(a.start||"");if(!a.title||!/^\d{4}-\d{2}-\d{2}$/.test(a.date||"")||isNaN(st)||!(a.minutes>=1&&a.minutes<=720))return "Invalid task details";
+  if(a.date<today)return "That date has passed";if(st+a.minutes>1440)return "Task must end before midnight";
+  var id=tasks.reduce(function(m,t){return Math.max(m,t.id)},0)+1;
+  tasks.push({id:id,title:String(a.title).slice(0,60),cat:["study","work","fit","break","me"].indexOf(a.category)>=0?a.category:"study",date:a.date,start:hm(st),dur:Math.round(a.minutes),done:false,note:""});save();renderStrip(false);render();
+  return "Added: "+a.title+" on "+a.date+" at "+f12(st)+" for "+Math.round(a.minutes)+" min"}
+ if(name==="list_tasks"){var l=tasks.filter(function(t){return occursOn(t,a.date)}).map(function(t){return{id:t.id,title:t.title,start:f12(tm(t.start)),minutes:t.dur,category:t.cat,done:occDone(t,a.date)}}).sort(function(x,y){return tm(x.start)-tm(y.start)});return l.length?JSON.stringify(l):"No tasks on "+a.date}
+ if(name==="mark_done"){var t=find(a.id);if(!t)return "Task not found";if(t.recur){t.doneMap=t.doneMap||{};t.doneMap[a.date]=1}else t.done=true;save();render();return "Marked done: "+t.title}
+ if(name==="start_timer"){var m=Math.round(a.minutes);if(!(m>=1&&m<=480))return "Minutes must be 1–480";shClose("aisheet");startFocus(m,"Focus",false);return "Focus timer started for "+m+" min"}
+ if(name==="day_summary"){var l2=tasks.filter(function(t){return occursOn(t,a.date)}),dn=l2.filter(function(t){return occDone(t,a.date)}).length,mins=l2.reduce(function(x,t){return x+t.dur},0);return a.date+": "+dn+" of "+l2.length+" tasks done, "+mins+" minutes planned"}
+ return "Unknown tool"}catch(e){return "Tool error: "+e.message}}
+function aiRun(){var thinking=aiAddMsg("ai","…");
+ var sys="You are Enzo, the assistant inside the user's Timeline planner app. Today is "+today+" ("+pd(today).toLocaleDateString("en-IN",{weekday:"long"})+"). Current time: "+f12(Math.floor(nowMin()))+". Help the user plan their day, add tasks, check progress and start focus timers using the tools. Dates must be YYYY-MM-DD and times 24-hour HH:MM. Reply briefly, in the user's own language style (Hinglish or English — mirror them). Never invent tasks that are not there; use list_tasks when unsure.";
+ var body={systemInstruction:{parts:[{text:sys}]},contents:aiHist,tools:AI_TOOLS};
+ fetch("https://generativelanguage.googleapis.com/v1beta/models/"+meta.gemModel+":generateContent?key="+meta.gemKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+ .then(function(r){return r.json()}).then(function(j){
+  if(j.error)throw new Error(j.error.message||"Gemini error");
+  var cand=j.candidates&&j.candidates[0];if(!cand||!cand.content)throw new Error("Empty reply from Gemini");
+  var parts=cand.content.parts||[];aiHist.push({role:"model",parts:parts});
+  var calls=parts.filter(function(p){return p.functionCall});
+  if(calls.length){thinking.remove();var resp=calls.map(function(p){return{functionResponse:{name:p.functionCall.name,response:{result:aiExec(p.functionCall.name,p.functionCall.args||{})}}}});
+   aiHist.push({role:"user",parts:resp});aiRun();return}
+  thinking.textContent=parts.map(function(p){return p.text||""}).join("")||"…";aiBusyFlag=false;$("aisend").textContent="Send"})
+ .catch(function(e){thinking.textContent="⚠️ "+e.message;aiBusyFlag=false;$("aisend").textContent="Send"})}
+function aiSend(){if(aiBusyFlag)return;var v=$("aiin").value.trim();if(!v)return;$("aiin").value="";aiAddMsg("you",v);aiHist.push({role:"user",parts:[{text:v}]});
+ if(!meta.gemModel){aiBusyFlag=true;$("aisend").textContent="…";gemDiscover().then(function(m){aiBusyFlag=false;$("aisend").textContent="Send";if(!m){aiAddMsg("ai","⚠️ Could not find a Gemini model for this key — check the key.");return}aiSendBusy()});return}
+ aiSendBusy()}
+function aiSendBusy(){aiBusyFlag=true;$("aisend").textContent="…";aiRun()}
+$("aisend").onclick=aiSend;
+$("aiin").addEventListener("keydown",function(e){if(e.key==="Enter")aiSend()});
+function renderAI(){var has=!!meta.gemKey;$("aikeyrow").style.display=has?"none":"";$("aichat").style.display=has?"":"none"}
+$("aibtn").onclick=function(){renderAI();shOpen("aisheet");if(meta.gemKey&&!$("aimsgs").children.length)aiAddMsg("ai","Namaste 🙏 Boliye, kya plan banau? Tasks jodna, din ka hisaab, timer — sab ho jayega.")};
+$("aiclose1").onclick=function(){shClose("aisheet")};$("aiclose2").onclick=function(){shClose("aisheet")};
+$("aisavekey").onclick=function(){var k=$("aikey").value.trim();if(k.length<20){$("aierr").textContent="That key looks too short.";return}meta.gemKey=k;meta.gemModel=null;saveMeta();$("aierr").textContent="";renderAI();toast("Gemini key saved ✔ (only on this device)",false)};
+$("aikeychg").onclick=function(){$("aikeyrow").style.display="";$("aichat").style.display="none";$("aikey").value=meta.gemKey||""};
+if(sbSess()&&meta.sb)setTimeout(function(){pullSync()},900);
 renderStrip(false);render();setInterval(tick,15000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
 })();
